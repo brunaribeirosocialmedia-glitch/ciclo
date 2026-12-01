@@ -3117,13 +3117,38 @@ async function handleAuthSubmit() {
   btn.textContent = _authMode === 'login' ? 'Entrar' : 'Criar conta';
   btn.disabled = false;
 }
+// Sessão salva neste aparelho (só some quando a pessoa sai da conta)
+function sessaoGuardada() {
+  try { return JSON.parse(localStorage.getItem('ciclo_sessao')); } catch (_) { return null; }
+}
+// No celular, ao abrir o app a internet pode ainda não ter voltado e a renovação do login falha.
+// Tenta algumas vezes antes de desistir, sem apagar a sessão salva.
+async function obterSessao() {
+  for (let i = 0; i < 4; i++) {
+    const { data } = await sb.auth.getSession();
+    if (data.session) return data.session;
+    if (!sessaoGuardada()) return null; // saiu da conta de verdade
+    await new Promise(r => setTimeout(r, 1000 * (i + 1)));
+  }
+  return null;
+}
 async function iniciarApp() {
-  const { data } = await sb.auth.getSession();
-  if (!data.session) return showAuthGate();
-  usuarioAtual = data.session.user;
-  if (localStorage.getItem(ST_DONO) !== usuarioAtual.id) await entrarNaConta(usuarioAtual);
-  else await puxarNuvem();
-  init();
+  const guardada = sessaoGuardada();
+  const jaConhecida = guardada && guardada.user && localStorage.getItem(ST_DONO) === guardada.user.id;
+  // Já entrou neste aparelho: abre na hora com os dados daqui e sincroniza depois
+  if (jaConhecida) {
+    usuarioAtual = guardada.user;
+    init();
+  }
+  const sessao = await obterSessao();
+  if (!sessao) {
+    if (jaConhecida && sessaoGuardada()) return; // sem internet: segue com os dados do aparelho
+    usuarioAtual = null;
+    return showAuthGate();
+  }
+  usuarioAtual = sessao.user;
+  if (localStorage.getItem(ST_DONO) !== usuarioAtual.id) { await entrarNaConta(usuarioAtual); init(); }
+  else if (!jaConhecida || await puxarNuvem()) init();
 }
 document.addEventListener('DOMContentLoaded', iniciarApp);
 </script>
