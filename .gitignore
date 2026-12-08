@@ -1,1 +1,5 @@
 .netlify/
+
+SENHA-DO-BANCO.txt
+supabase/.temp/
+TOKEN-SUPABASE.txt
