@@ -2494,9 +2494,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !l
 
 // ══════════════════════════════════════════════
 // AVISOS DA LUA (notificação com o app fechado)
-// A nuvem decide quando avisar: função ciclo-lua-avisos, no Supabase do Baluarte.
+// A nuvem decide quando avisar: função ciclo-lua-avisos, no Supabase do Ciclo.
 // ══════════════════════════════════════════════
-const VAPID_PUBLICA = 'BFYZdKlm22te1NSKgMw71IP4VU9JCC3-x_2vC8k6MNzV6Xgpc2Co1rfQuhxZYTGji3kq7rWyU5ARntUMC2zsLP0';
+const VAPID_PUBLICA = 'BNz7Ks7In4GWSZU30pSCXQYUZzFnuCwVCo2CFhoC16RhlRqhIOVcBZPRG6v22fNUb2ZHZHSp2om2C5cjYECdeaY';
 const ST_AVISOS = 'ciclo_avisos_ativos'; // endereço deste aparelho na nuvem
 const TIPOS_AVISO = [
   { id: 'agua', nome: '💧 Água', quando: '10h30 e 16h, se os copos estiverem atrasados' },
@@ -2539,7 +2539,14 @@ async function ligarAvisos() {
     if (permissao !== 'granted') return renderAvisos();
     await navigator.serviceWorker.register('sw.js');
     const reg = await navigator.serviceWorker.ready;
-    const inscricao = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveParaBytes(VAPID_PUBLICA) });
+    const opcoes = { userVisibleOnly: true, applicationServerKey: chaveParaBytes(VAPID_PUBLICA) };
+    let inscricao;
+    try { inscricao = await reg.pushManager.subscribe(opcoes); }
+    catch (_) { // sobrou uma inscrição antiga, feita com outra chave: desfaz e inscreve de novo
+      const antiga = await reg.pushManager.getSubscription();
+      if (antiga) await antiga.unsubscribe();
+      inscricao = await reg.pushManager.subscribe(opcoes);
+    }
     const { error } = await salvarAparelho(inscricao);
     if (error) { await inscricao.unsubscribe(); throw error; }
     localStorage.setItem(ST_AVISOS, inscricao.endpoint);
@@ -2972,16 +2979,25 @@ function buildEverything() {
 }
 
 // ══════════════════════════════════════════════
-// CONTA E SINCRONIZAÇÃO (Supabase, tabela ciclo_dados do projeto Baluarte)
+// CONTA E SINCRONIZAÇÃO (Supabase próprio do Ciclo, na União Europeia)
 // ══════════════════════════════════════════════
 // Uma linha por pessoa, com { profiles, current }. A RLS garante que cada uma só lê a própria.
 // O aparelho guarda uma cópia local; a nuvem vence ao entrar e ao voltar para o app.
-const SB_URL = 'https://kfcmcwxnqfofmworbojt.supabase.co';
-const SB_CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmY21jd3hucWZvZm13b3Jib2p0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyODUyMzIsImV4cCI6MjEwNTg2MTIzMn0.GOpUmWdtFIeUE-JULWL4-5lOktBCMvrWjQ_j46KKXkA'; // chave pública (anon): feita para ficar no navegador
-const sb = window.supabase.createClient(SB_URL, SB_CHAVE, { auth: { persistSession: true, storageKey: 'ciclo_sessao' } });
+const SB_URL = 'https://pvukoghmjvtxyxrrvldi.supabase.co';
+const SB_CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2dWtvZ2htanZ0eHl4cnJ2bGRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTk5MjEsImV4cCI6MjExMjMzNTkyMX0.bKqR5gXTtfbpNQA3Im8xza9tkxtannksIXsZ55GGpeU'; // chave pública (anon): feita para ficar no navegador
+const ST_SESSAO = 'ciclo_sessao_eu';   // login salvo neste aparelho
+const ST_BANCO = 'ciclo_banco';         // marca que este aparelho já passou para o banco novo
 const ST_DONO = 'ciclo_dono';           // de qual conta são os dados deste aparelho
 const ST_PENDENTE = 'ciclo_pendente';   // tem mudança que ainda não subiu
 const ST_VERSAO = 'ciclo_versao_nuvem'; // atualizado_em da última versão aplicada
+// Mudança de banco (dez/2026): a conta antiga não existe no banco novo. O que está salvo neste
+// aparelho fica "sem dono" e entra na conta que a pessoa criar agora. Roda uma vez só.
+(function prepararMudancaDeBanco() {
+  if (localStorage.getItem(ST_BANCO) === 'eu') return;
+  [ST_DONO, ST_PENDENTE, ST_VERSAO, 'ciclo_sessao', 'ciclo_avisos_ativos'].forEach(k => localStorage.removeItem(k));
+  localStorage.setItem(ST_BANCO, 'eu');
+})();
+const sb = window.supabase.createClient(SB_URL, SB_CHAVE, { auth: { persistSession: true, storageKey: ST_SESSAO } });
 let _authMode = 'login';
 let usuarioAtual = null;
 let timerEnvio = null;
@@ -3064,6 +3080,11 @@ function showAuthGate() {
   document.getElementById('auth-gate').classList.add('open');
   document.getElementById('landing').style.display = 'none';
   document.getElementById('app').classList.remove('active');
+  // Aparelho que já tinha dados (da conta antiga): pede para criar a conta de novo, os dados entram nela
+  if (getProfiles().length && !localStorage.getItem(ST_DONO)) {
+    if (_authMode === 'login') toggleAuthMode();
+    document.getElementById('auth-sub').textContent = 'O Ciclo mudou para um servidor novo. Crie sua conta de novo: tudo o que está salvo neste aparelho entra nela.';
+  }
 }
 function hideAuthGate() {
   document.getElementById('auth-gate').classList.remove('open');
@@ -3086,6 +3107,7 @@ function traduzirErro(msg) {
   if (/invalid login credentials/i.test(msg)) return 'E-mail ou senha incorretos.';
   if (/already registered|already exists/i.test(msg)) return 'Esse e-mail já tem conta. Toque em "Já tenho conta" e entre.';
   if (/signups not allowed|signup.*disabled/i.test(msg)) return 'O cadastro ainda não está aberto. Fale com a Bruna.';
+  if (/not authorized/i.test(msg)) return 'Por enquanto o cadastro só aceita o e-mail da conta do Ciclo.';
   if (/email not confirmed/i.test(msg)) return 'Confirme seu e-mail antes de entrar.';
   if (/valid email|invalid.*email/i.test(msg)) return 'Esse e-mail não parece válido.';
   if (/failed to fetch|network/i.test(msg)) return 'Sem conexão. Confira a internet e tente de novo.';
@@ -3105,7 +3127,7 @@ async function handleAuthSubmit() {
       ? await sb.auth.signUp({ email, password })
       : await sb.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    if (!data.session) throw new Error('Conta criada. Confirme seu e-mail para entrar.');
+    if (!data.session) throw new Error('Conta criada! Abra o e-mail que enviamos e toque no link para entrar.');
     window._oauthName = email.split('@')[0];
     await entrarNaConta(data.session.user);
     hideAuthGate();
@@ -3119,7 +3141,7 @@ async function handleAuthSubmit() {
 }
 // Sessão salva neste aparelho (só some quando a pessoa sai da conta)
 function sessaoGuardada() {
-  try { return JSON.parse(localStorage.getItem('ciclo_sessao')); } catch (_) { return null; }
+  try { return JSON.parse(localStorage.getItem(ST_SESSAO)); } catch (_) { return null; }
 }
 // No celular, ao abrir o app a internet pode ainda não ter voltado e a renovação do login falha.
 // Tenta algumas vezes antes de desistir, sem apagar a sessão salva.
