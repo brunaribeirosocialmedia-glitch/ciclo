@@ -129,6 +129,9 @@ const TEXTOS = {
   },
 };
 
+// Depoimentos ficam escondidos até existirem depoimentos reais de usuárias. Troque para true quando houver.
+const MOSTRAR_DEPOIMENTOS = false;
+
 const CORES_FASE = ['#f87171', '#34d399', '#fbbf24', '#c084fc'];
 const ICONES = [
   '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
@@ -305,10 +308,10 @@ function pagina(t) {
   <div class="recursos">${t.recursos.map(([a, b], i) => `<div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[i]}</svg><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>
 </div></section>
 
-<section><div class="c">
+${MOSTRAR_DEPOIMENTOS ? `<section><div class="c">
   <div class="cab"><h2>${esc(t.depoTitulo)}</h2></div>
   <div class="depo">${esc(t.depoAviso)}</div>
-</div></section>
+</div></section>` : ''}
 
 <section id="planos"><div class="c">
   <div class="cab"><h2>${esc(t.precoTitulo)}</h2><p>${esc(t.precoSub)}</p></div>
