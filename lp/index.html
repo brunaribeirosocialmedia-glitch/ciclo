@@ -1,16 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-idioma="br">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ciclo · Treino que acompanha o ciclo menstrual</title>
 <meta name="description" content="App de treino em casa que se adapta à fase do seu ciclo menstrual, à sua energia e ao seu objetivo. Com ideias de alimentação, sono e cuidados com a pele." />
 <link rel="canonical" href="https://brunaribeirosocialmedia-glitch.github.io/ciclo/lp/" />
-<link rel="alternate" hreflang="pt-BR" href="https://brunaribeirosocialmedia-glitch.github.io/ciclo/lp/" />
-<link rel="alternate" hreflang="pt-PT" href="https://brunaribeirosocialmedia-glitch.github.io/ciclo/lp/pt/" />
-<link rel="alternate" hreflang="x-default" href="https://brunaribeirosocialmedia-glitch.github.io/ciclo/lp/" />
 <meta property="og:type" content="website" />
-<meta property="og:locale" content="pt_BR" />
 <meta property="og:title" content="Ciclo · Treino que acompanha o ciclo menstrual" />
 <meta property="og:description" content="App de treino em casa que se adapta à fase do seu ciclo menstrual, à sua energia e ao seu objetivo. Com ideias de alimentação, sono e cuidados com a pele." />
 <meta property="og:url" content="https://brunaribeirosocialmedia-glitch.github.io/ciclo/lp/" />
@@ -105,15 +101,29 @@ footer p{max-width:60em}
   section{padding:84px 0}
 }
 @media(min-width:900px){.heroi-grade{grid-template-columns:1.15fr .85fr}.heroi{padding:64px 22px 90px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+html[data-idioma="pt"] .i-br,html:not([data-idioma="pt"]) .i-pt{display:none}</style>
+<script>(function(){
+  var META={"br":{"lang":"pt-BR","titulo":"Ciclo · Treino que acompanha o ciclo menstrual","descricao":"App de treino em casa que se adapta à fase do seu ciclo menstrual, à sua energia e ao seu objetivo. Com ideias de alimentação, sono e cuidados com a pele."},"pt":{"lang":"pt-PT","titulo":"Ciclo · Treino que acompanha o ciclo menstrual","descricao":"App de treino em casa que se adapta à fase do teu ciclo menstrual, à tua energia e ao teu objetivo. Com ideias de alimentação, sono e cuidados com a pele."}};
+  function ler(){try{return localStorage.getItem('ciclo_lp_idioma')}catch(e){return null}}
+  var q=(location.search.match(/[?&]lang=(pt|br)/)||[])[1];
+  var l=q||ler()||(/^pt-(pt|ao|mz|cv|gw|st|tl)/i.test(navigator.language||'')?'pt':'br');
+  function aplicar(l){var d=document.documentElement;d.setAttribute('data-idioma',l);d.lang=META[l].lang;document.title=META[l].titulo;
+    var m=document.querySelector('meta[name=description]');if(m)m.content=META[l].descricao;}
+  aplicar(l);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-idioma]');if(!a)return;e.preventDefault();
+    var n=a.getAttribute('data-idioma');aplicar(n);try{localStorage.setItem('ciclo_lp_idioma',n)}catch(e){}
+    history.replaceState(null,'','?lang='+n);window.scrollTo(0,0);});
+})();</script>
 </head>
 <body>
+<div class="idioma i-br" lang="pt-BR">
 <div style="position:relative">
   <div class="luz"></div>
   <header class="topo">
     <a class="marca" href="./" aria-label="Ciclo">Ci<span>clo</span></a>
     <nav>
-      <a href="pt/" hreflang="pt-PT" title="Português (Portugal)">PT-PT</a>
+      <a href="?lang=pt" data-idioma="pt" title="Português (Portugal)">PT-PT</a>
       <a class="entrar" href="../">Entrar</a>
     </nav>
   </header>
@@ -125,7 +135,7 @@ footer p{max-width:60em}
       <p class="sub">O Ciclo monta o treino do dia de acordo com a fase em que você está, como você se sente e o que treinou nos últimos dias. Sem academia, sem culpa, no seu ritmo.</p>
       <div class="acoes">
         <a class="btn" href="../" data-evento="cta-topo">Criar minha conta</a>
-        <a class="btn fantasma" href="#como">Ver como funciona</a>
+        <a class="btn fantasma" href="#como-br">Ver como funciona</a>
       </div>
       <p class="nota">Grátis para começar. Funciona no celular, sem baixar nada na loja.</p>
     </div>
@@ -140,7 +150,7 @@ footer p{max-width:60em}
   </div>
 </div>
 
-<section id="como"><div class="c">
+<section id="como-br"><div class="c">
   <div class="cab"><h2>Como funciona</h2><p>Três passos, e o resto o app faz por você.</p></div>
   <div class="passos"><div class="passo"><h3>Conte sobre você</h3><p>Objetivo, rotina, o que você não come e as datas do seu ciclo. Leva uns dois minutos.</p></div><div class="passo"><h3>Receba o treino do dia</h3><p>Todo dia o app monta um treino para a sua fase. Marcou dor ou cansaço? Ele pega mais leve.</p></div><div class="passo"><h3>Acompanhe no seu ritmo</h3><p>Marque o que fez, veja sua evolução e deixe a Lua te lembrar do que importa.</p></div></div>
 </div></section>
@@ -157,7 +167,7 @@ footer p{max-width:60em}
 
 
 
-<section id="planos"><div class="c">
+<section id="planos-br"><div class="c">
   <div class="cab"><h2>Planos</h2><p>Comece de graça. Assine quando fizer sentido para você.</p></div>
   <div class="planos"><div class="plano"><h3>Gratuito</h3><div class="preco">R$ 0</div><div class="linha">Para conhecer o Ciclo</div><ul><li>Itens do plano gratuito a definir</li></ul><a class="btn fantasma" href="../" data-evento="cta-plano">Começar grátis</a></div><div class="plano destaque"><h3>Premium</h3><div class="preco">Em breve</div><div class="linha">O Ciclo completo</div><ul><li>Itens do plano premium a definir</li></ul><a class="btn" href="../" data-evento="cta-plano">Criar minha conta</a></div></div>
   <p class="nota">Pagamento seguro e cancelamento a qualquer momento.</p>
@@ -183,10 +193,92 @@ footer p{max-width:60em}
   <a class="marca" href="./">Ci<span>clo</span></a>
   <div class="links">
     <span>Política de Privacidade</span><span>Termos de Uso</span>
-    <a href="pt/">Português (Portugal)</a>
+    <a href="?lang=pt" data-idioma="pt">Português (Portugal)</a>
   </div>
   <p>O Ciclo é uma ferramenta de bem-estar. Não é um dispositivo médico, não faz diagnóstico, não trata nem previne doenças e não deve ser usado como método contraceptivo. Não substitui a orientação de profissionais de saúde.</p>
   <p style="margin-top:12px">© 2026 Ciclo. Todos os direitos reservados.</p>
 </div></footer>
+</div><div class="idioma i-pt" lang="pt-PT">
+<div style="position:relative">
+  <div class="luz"></div>
+  <header class="topo">
+    <a class="marca" href="./" aria-label="Ciclo">Ci<span>clo</span></a>
+    <nav>
+      <a href="?lang=br" data-idioma="br" title="Português (Brasil)">PT-BR</a>
+      <a class="entrar" href="../">Iniciar sessão</a>
+    </nav>
+  </header>
+  <main>
+  <div class="c heroi heroi-grade">
+    <div>
+      <span class="selo">Treino · alimentação · sono · pele</span>
+      <h1>Treino que acompanha o <em>teu ciclo</em>.</h1>
+      <p class="sub">O Ciclo prepara o treino do dia de acordo com a fase em que estás, como te sentes e o que treinaste nos últimos dias. Sem ginásio, sem culpa, ao teu ritmo.</p>
+      <div class="acoes">
+        <a class="btn" href="../" data-evento="cta-topo">Criar a minha conta</a>
+        <a class="btn fantasma" href="#como-pt">Ver como funciona</a>
+      </div>
+      <p class="nota">Grátis para começar. Funciona no telemóvel, sem instalar nada da loja.</p>
+    </div>
+    <div class="aparelho" aria-hidden="true">
+      <div class="tela">
+        <div class="tela-topo"><span>Ci<span>clo</span></span><small>Dia 9 do ciclo</small></div>
+        <div class="anel"><div><b>Fase folicular</b><small>Energia a subir</small></div></div>
+        <div class="cartaozinho"><small>Treino de hoje</small><b>Força · pernas e glúteos</b><span>28 min · em casa</span></div>
+        <div class="fala"><i></i><span>Vamos mexer o corpo? Hoje o treino é dos bons.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="como-pt"><div class="c">
+  <div class="cab"><h2>Como funciona</h2><p>Três passos, e o resto a app faz por ti.</p></div>
+  <div class="passos"><div class="passo"><h3>Conta-nos sobre ti</h3><p>Objetivo, rotina, o que não comes e as datas do teu ciclo. Demora uns dois minutos.</p></div><div class="passo"><h3>Recebe o treino do dia</h3><p>Todos os dias a app prepara um treino para a tua fase. Marcaste dor ou cansaço? Ela alivia a carga.</p></div><div class="passo"><h3>Acompanha ao teu ritmo</h3><p>Regista o que fizeste, vê a tua evolução e deixa a Lua lembrar-te do que importa.</p></div></div>
+</div></section>
+
+<section><div class="c">
+  <div class="cab"><h2>Cada fase pede um treino diferente</h2><p>A tua energia muda ao longo do mês. O plano muda contigo.</p></div>
+  <div class="fases"><div class="fase" style="--cor:#f87171"><h3>Menstrual</h3><p>Movimento leve, mobilidade e descanso sem culpa.</p></div><div class="fase" style="--cor:#34d399"><h3>Folicular</h3><p>Energia a subir: bom momento para treinos de força.</p></div><div class="fase" style="--cor:#fbbf24"><h3>Ovulatória</h3><p>Dias de mais disposição para treinos intensos.</p></div><div class="fase" style="--cor:#c084fc"><h3>Lútea</h3><p>Ritmo moderado e mais atenção à recuperação.</p></div></div>
+</div></section>
+
+<section><div class="c">
+  <div class="cab"><h2>Tudo num só lugar</h2></div>
+  <div class="recursos"><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><h3>Treino do dia</h3><p>Preparado todos os dias para a tua fase, o teu objetivo e como estás. Para fazer em casa, com o que já tens.</p></div><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4 0 5-3 8-6s4-6 8-6M15 6h5v5"/></svg><h3>Regresso gradual</h3><p>Estiveste parada algum tempo? O modo de regresso começa pelo básico e aumenta a carga aos poucos.</p></div><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.4 0-8-3-8-7 0-3 2-5 4-5 0-3 2-6 4-6s4 3 4 6c2 0 4 2 4 5 0 4-3.6 7-8 7zM12 21v-9"/></svg><h3>Alimentação</h3><p>Ideias de refeições para cada fase, já sem os alimentos de que não gostas.</p></div><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><h3>Sono e pele</h3><p>Pequenos cuidados sugeridos para cada momento do mês.</p></div><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>A tua evolução</h3><p>Medidas, peso e treinos feitos num histórico simples de acompanhar.</p></div><div class="recurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><h3>A Lua</h3><p>A mascote que te lembra da água, do treino e da hora de dormir. Só se quiseres.</p></div></div>
+</div></section>
+
+
+
+<section id="planos-pt"><div class="c">
+  <div class="cab"><h2>Planos</h2><p>Começa gratuitamente. Subscreve quando fizer sentido para ti.</p></div>
+  <div class="planos"><div class="plano"><h3>Gratuito</h3><div class="preco">0 €</div><div class="linha">Para conhecer o Ciclo</div><ul><li>Itens do plano gratuito a definir</li></ul><a class="btn fantasma" href="../" data-evento="cta-plano">Começar grátis</a></div><div class="plano destaque"><h3>Premium</h3><div class="preco">Em breve</div><div class="linha">O Ciclo completo</div><ul><li>Itens do plano premium a definir</li></ul><a class="btn" href="../" data-evento="cta-plano">Criar a minha conta</a></div></div>
+  <p class="nota">Pagamento seguro e cancelamento a qualquer momento.</p>
+</div></section>
+
+<section><div class="c">
+  <div class="cab"><h2>Perguntas frequentes</h2></div>
+  <details><summary>Preciso de ginásio ou de equipamento?</summary><p>Não. Os treinos são pensados para fazer em casa, com o peso do corpo e coisas que já tens, como uma cadeira ou a parede.</p></details>
+  <details><summary>O meu ciclo é irregular. Funciona para mim?</summary><p>Podes atualizar as datas sempre que a menstruação chegar, e a app reorganiza as fases a partir daí. As fases são uma estimativa pelo calendário, não uma medição do teu corpo.</p></details>
+  <details><summary>Como são feitas as recomendações?</summary><p>Por regras automáticas, não por uma pessoa: a app combina as datas do teu ciclo, o teu objetivo, o que registaste no dia (como dor ou cansaço) e os teus treinos recentes para sugerir o treino e as refeições.</p></details>
+  <details><summary>O Ciclo substitui médica, nutricionista ou treinadora?</summary><p>Não. O Ciclo é uma ferramenta de bem-estar e organização. Não faz diagnóstico, não trata nenhuma condição e não serve como método contracetivo. Se tens uma condição de saúde, estás grávida ou sentes dor, fala com profissionais de saúde antes de treinar.</p></details>
+  <details><summary>O que acontece aos meus dados?</summary><p>Os teus dados ficam guardados em servidores na União Europeia e só tu tens acesso a eles. Podes pedir a exportação ou eliminar a conta quando quiseres.</p></details>
+  <details><summary>Funciona em iPhone e Android?</summary><p>Sim. O Ciclo abre no navegador e pode ser adicionado ao ecrã principal, como uma aplicação.</p></details>
+</div></section>
+
+<section class="final"><div class="c">
+  <h2>O teu corpo muda ao longo do mês. O teu treino também pode.</h2>
+  <a class="btn" href="../" data-evento="cta-final">Criar a minha conta</a>
+</div></section>
+</main>
+
+<footer><div class="c">
+  <a class="marca" href="./">Ci<span>clo</span></a>
+  <div class="links">
+    <span>Política de Privacidade</span><span>Termos de Utilização</span>
+    <a href="?lang=br" data-idioma="br">Português (Brasil)</a>
+  </div>
+  <p>O Ciclo é uma ferramenta de bem-estar. Não é um dispositivo médico, não faz diagnóstico, não trata nem previne doenças e não deve ser usado como método contracetivo. Não substitui a orientação de profissionais de saúde.</p>
+  <p style="margin-top:12px">© 2026 Ciclo. Todos os direitos reservados.</p>
+</div></footer>
+</div>
 </body>
 </html>

@@ -1,5 +1,7 @@
-// Gera a landing page do Ciclo nas duas línguas a partir de um modelo só.
-// Uso: node ferramentas/gerar-lp.cjs   (escreve lp/index.html e lp/pt/index.html)
+// Gera a landing page do Ciclo: uma página só (lp/index.html) com as duas línguas dentro.
+// A língua é escolhida pelo botão do topo, por ?lang=pt / ?lang=br no endereço, ou pelo idioma do aparelho.
+// lp/pt/index.html só redireciona para lp/?lang=pt (endereço antigo).
+// Uso: node ferramentas/gerar-lp.cjs
 // Para mudar um texto, edite o bloco TEXTOS abaixo e rode de novo.
 const fs = require('fs');
 const path = require('path');
@@ -8,7 +10,7 @@ const SITE = 'https://brunaribeirosocialmedia-glitch.github.io/ciclo/';
 
 const TEXTOS = {
   br: {
-    lang: 'pt-BR', caminho: 'lp/', app: '../', raiz: '../', outra: 'pt/', outraNome: 'Português (Portugal)', estaNome: 'Português (Brasil)',
+    chave: 'br', lang: 'pt-BR', outraChave: 'pt', outraNome: 'Português (Portugal)', estaNome: 'Português (Brasil)',
     titulo: 'Ciclo · Treino que acompanha o ciclo menstrual',
     descricao: 'App de treino em casa que se adapta à fase do seu ciclo menstrual, à sua energia e ao seu objetivo. Com ideias de alimentação, sono e cuidados com a pele.',
     entrar: 'Entrar',
@@ -68,7 +70,7 @@ const TEXTOS = {
     },
   },
   pt: {
-    lang: 'pt-PT', caminho: 'lp/pt/', app: '../../', raiz: '../../', outra: '../', outraNome: 'Português (Brasil)', estaNome: 'Português (Portugal)',
+    chave: 'pt', lang: 'pt-PT', outraChave: 'br', outraNome: 'Português (Brasil)', estaNome: 'Português (Portugal)',
     titulo: 'Ciclo · Treino que acompanha o ciclo menstrual',
     descricao: 'App de treino em casa que se adapta à fase do teu ciclo menstrual, à tua energia e ao teu objetivo. Com ideias de alimentação, sono e cuidados com a pele.',
     entrar: 'Iniciar sessão',
@@ -233,41 +235,16 @@ footer p{max-width:60em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 `.trim();
 
-function pagina(t) {
-  const url = SITE + t.caminho;
-  const urlBr = SITE + TEXTOS.br.caminho, urlPt = SITE + TEXTOS.pt.caminho;
+function corpo(t) {
   const emLinks = false; // as páginas legais entram na etapa de GDPR
-  return `<!DOCTYPE html>
-<html lang="${t.lang}">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(t.titulo)}</title>
-<meta name="description" content="${esc(t.descricao)}" />
-<link rel="canonical" href="${url}" />
-<link rel="alternate" hreflang="pt-BR" href="${urlBr}" />
-<link rel="alternate" hreflang="pt-PT" href="${urlPt}" />
-<link rel="alternate" hreflang="x-default" href="${urlBr}" />
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="${t.lang.replace('-', '_')}" />
-<meta property="og:title" content="${esc(t.titulo)}" />
-<meta property="og:description" content="${esc(t.descricao)}" />
-<meta property="og:url" content="${url}" />
-<meta property="og:image" content="${SITE}icons/icone-512.png" />
-<meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#0f0f13" />
-<link rel="icon" href="${t.raiz}icons/icone-192.png" />
-<link rel="apple-touch-icon" href="${t.raiz}icons/icone-180.png" />
-<style>${CSS}</style>
-</head>
-<body>
+  return `<div class="idioma i-${t.chave}" lang="${t.lang}">
 <div style="position:relative">
   <div class="luz"></div>
   <header class="topo">
     <a class="marca" href="./" aria-label="Ciclo">Ci<span>clo</span></a>
     <nav>
-      <a href="${t.outra}" hreflang="${t.lang === 'pt-BR' ? 'pt-PT' : 'pt-BR'}" title="${esc(t.outraNome)}">${t.lang === 'pt-BR' ? 'PT-PT' : 'PT-BR'}</a>
-      <a class="entrar" href="${t.app}">${esc(t.entrar)}</a>
+      <a href="?lang=${t.outraChave}" data-idioma="${t.outraChave}" title="${esc(t.outraNome)}">${t.lang === 'pt-BR' ? 'PT-PT' : 'PT-BR'}</a>
+      <a class="entrar" href="../">${esc(t.entrar)}</a>
     </nav>
   </header>
   <main>
@@ -277,8 +254,8 @@ function pagina(t) {
       <h1>${esc(t.h1[0])}<em>${esc(t.h1[1])}</em>${esc(t.h1[2])}</h1>
       <p class="sub">${esc(t.sub)}</p>
       <div class="acoes">
-        <a class="btn" href="${t.app}" data-evento="cta-topo">${esc(t.cta)}</a>
-        <a class="btn fantasma" href="#como">${esc(t.verComo)}</a>
+        <a class="btn" href="../" data-evento="cta-topo">${esc(t.cta)}</a>
+        <a class="btn fantasma" href="#como-${t.chave}">${esc(t.verComo)}</a>
       </div>
       <p class="nota">${esc(t.ctaNota)}</p>
     </div>
@@ -293,7 +270,7 @@ function pagina(t) {
   </div>
 </div>
 
-<section id="como"><div class="c">
+<section id="como-${t.chave}"><div class="c">
   <div class="cab"><h2>${esc(t.comoTitulo)}</h2><p>${esc(t.comoSub)}</p></div>
   <div class="passos">${t.passos.map(([a, b]) => `<div class="passo"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>
 </div></section>
@@ -313,9 +290,9 @@ ${MOSTRAR_DEPOIMENTOS ? `<section><div class="c">
   <div class="depo">${esc(t.depoAviso)}</div>
 </div></section>` : ''}
 
-<section id="planos"><div class="c">
+<section id="planos-${t.chave}"><div class="c">
   <div class="cab"><h2>${esc(t.precoTitulo)}</h2><p>${esc(t.precoSub)}</p></div>
-  <div class="planos">${t.planos.map((p) => `<div class="plano${p.destaque ? ' destaque' : ''}"><h3>${esc(p.nome)}</h3><div class="preco">${esc(p.preco)}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="${t.app}" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
+  <div class="planos">${t.planos.map((p) => `<div class="plano${p.destaque ? ' destaque' : ''}"><h3>${esc(p.nome)}</h3><div class="preco">${esc(p.preco)}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="../" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
   <p class="nota">${esc(t.precoNota)}</p>
 </div></section>
 
@@ -326,28 +303,78 @@ ${MOSTRAR_DEPOIMENTOS ? `<section><div class="c">
 
 <section class="final"><div class="c">
   <h2>${esc(t.finalTitulo)}</h2>
-  <a class="btn" href="${t.app}" data-evento="cta-final">${esc(t.cta)}</a>
+  <a class="btn" href="../" data-evento="cta-final">${esc(t.cta)}</a>
 </div></section>
 </main>
 
 <footer><div class="c">
   <a class="marca" href="./">Ci<span>clo</span></a>
   <div class="links">
-    ${emLinks ? `<a href="${t.raiz}privacidade/">${esc(t.rodape.privacidade)}</a><a href="${t.raiz}termos/">${esc(t.rodape.termos)}</a>` : `<span>${esc(t.rodape.privacidade)}</span><span>${esc(t.rodape.termos)}</span>`}
-    <a href="${t.outra}">${esc(t.outraNome)}</a>
+    ${emLinks ? `<a href="../privacidade/">${esc(t.rodape.privacidade)}</a><a href="../termos/">${esc(t.rodape.termos)}</a>` : `<span>${esc(t.rodape.privacidade)}</span><span>${esc(t.rodape.termos)}</span>`}
+    <a href="?lang=${t.outraChave}" data-idioma="${t.outraChave}">${esc(t.outraNome)}</a>
   </div>
   <p>${esc(t.rodape.aviso)}</p>
   <p style="margin-top:12px">© ${new Date().getFullYear()} Ciclo. ${esc(t.rodape.direitos)}</p>
 </div></footer>
+</div>`;
+}
+
+// Escolhe a língua antes de desenhar a página (sem piscar). Guarda só a escolha, no próprio aparelho.
+const SCRIPT_IDIOMA = `(function(){
+  var META=__META__;
+  function ler(){try{return localStorage.getItem('ciclo_lp_idioma')}catch(e){return null}}
+  var q=(location.search.match(/[?&]lang=(pt|br)/)||[])[1];
+  var l=q||ler()||(/^pt-(pt|ao|mz|cv|gw|st|tl)/i.test(navigator.language||'')?'pt':'br');
+  function aplicar(l){var d=document.documentElement;d.setAttribute('data-idioma',l);d.lang=META[l].lang;document.title=META[l].titulo;
+    var m=document.querySelector('meta[name=description]');if(m)m.content=META[l].descricao;}
+  aplicar(l);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-idioma]');if(!a)return;e.preventDefault();
+    var n=a.getAttribute('data-idioma');aplicar(n);try{localStorage.setItem('ciclo_lp_idioma',n)}catch(e){}
+    history.replaceState(null,'','?lang='+n);window.scrollTo(0,0);});
+})();`;
+
+function pagina() {
+  const t = TEXTOS.br; // sem JavaScript (e para buscadores) a página abre em PT-BR
+  const url = SITE + 'lp/';
+  const meta = {}; for (const [k, x] of Object.entries(TEXTOS)) meta[k] = { lang: x.lang, titulo: x.titulo, descricao: x.descricao };
+  return `<!DOCTYPE html>
+<html lang="pt-BR" data-idioma="br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${esc(t.titulo)}</title>
+<meta name="description" content="${esc(t.descricao)}" />
+<link rel="canonical" href="${url}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="${esc(t.titulo)}" />
+<meta property="og:description" content="${esc(t.descricao)}" />
+<meta property="og:url" content="${url}" />
+<meta property="og:image" content="${SITE}icons/icone-512.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#0f0f13" />
+<link rel="icon" href="../icons/icone-192.png" />
+<link rel="apple-touch-icon" href="../icons/icone-180.png" />
+<style>${CSS}
+html[data-idioma="pt"] .i-br,html:not([data-idioma="pt"]) .i-pt{display:none}</style>
+<script>${SCRIPT_IDIOMA.replace('__META__', () => JSON.stringify(meta))}</script>
+</head>
+<body>
+${Object.values(TEXTOS).map(corpo).join('')}
 </body>
 </html>
 `;
 }
 
+const REDIRECIONA_PT = `<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="UTF-8" /><title>Ciclo</title>
+<link rel="canonical" href="${SITE}lp/" />
+<meta http-equiv="refresh" content="0; url=../?lang=pt" />
+<script>location.replace('../?lang=pt')</script>
+</head><body><a href="../?lang=pt">Ciclo</a></body></html>
+`;
+
 const raiz = path.join(__dirname, '..');
-for (const [chave, t] of Object.entries(TEXTOS)) {
-  const pasta = path.join(raiz, t.caminho);
-  fs.mkdirSync(pasta, { recursive: true });
-  fs.writeFileSync(path.join(pasta, 'index.html'), pagina(t));
-  console.log(chave, '->', path.join(t.caminho, 'index.html'));
-}
+fs.mkdirSync(path.join(raiz, 'lp', 'pt'), { recursive: true });
+fs.writeFileSync(path.join(raiz, 'lp', 'index.html'), pagina());
+fs.writeFileSync(path.join(raiz, 'lp', 'pt', 'index.html'), REDIRECIONA_PT);
+console.log('lp/index.html (duas línguas) e lp/pt/index.html (redireciona)');
