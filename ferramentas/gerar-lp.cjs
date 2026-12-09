@@ -236,7 +236,7 @@ footer p{max-width:60em}
 `.trim();
 
 function corpo(t) {
-  const emLinks = false; // as páginas legais entram na etapa de GDPR
+  const emLinks = true;
   return `<div class="idioma i-${t.chave}" lang="${t.lang}">
 <div style="position:relative">
   <div class="luz"></div>

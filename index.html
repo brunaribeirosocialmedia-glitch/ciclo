@@ -411,7 +411,7 @@
     <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted)">
       Não tem conta? <span style="color:var(--accent);cursor:pointer;font-weight:600" onclick="toggleAuthMode()">Criar conta</span>
     </div>
-    <p class="auth-footer">Seus dados ficam salvos na sua conta e aparecem iguais no celular e no computador. Só você vê.</p>
+    <p class="auth-footer">Seus dados ficam salvos na sua conta e aparecem iguais no celular e no computador. Só você vê.<br>Ao criar a conta, você aceita os <a href="termos/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Termos de Uso</a> e a <a href="privacidade/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Política de Privacidade</a>.</p>
   </div>
 </div>
 
@@ -427,6 +427,7 @@
       <li>Não vendemos, não compartilhamos e não usamos seus dados para publicidade.</li>
       <li>Você pode retirar esta autorização, baixar seus dados ou excluir sua conta quando quiser, na aba Perfil.</li>
     </ul>
+    <p class="auth-gate-sub" style="margin:-4px 0 16px;font-size:13px">Detalhes na <a href="privacidade/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Política de Privacidade</a> e nos <a href="termos/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Termos de Uso</a>.</p>
     <label class="consent-check"><input type="checkbox" id="consent-saude" onchange="atualizarBotaoConsentimento()"><span>Autorizo o Ciclo a usar os meus dados de saúde para as finalidades acima.</span></label>
     <label class="consent-check"><input type="checkbox" id="consent-idade" onchange="atualizarBotaoConsentimento()"><span>Tenho 18 anos ou mais.</span></label>
     <div class="consent-acoes">
@@ -853,6 +854,7 @@
       <button class="btn btn-perigo" onclick="abrirExcluirConta()">🗑️ Excluir minha conta</button>
     </div>
     <div id="privacidade-msg" class="privacidade-linha" style="margin:12px 0 0"></div>
+    <div class="privacidade-linha" style="margin:4px 0 0;font-size:12px"><a href="privacidade/?lang=br" target="_blank" rel="noopener" style="color:var(--muted)">Política de Privacidade</a> · <a href="termos/?lang=br" target="_blank" rel="noopener" style="color:var(--muted)">Termos de Uso</a></div>
   </div>
 </div>
 
