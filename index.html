@@ -363,6 +363,11 @@
   .auth-gate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; width: 100%; max-width: 380px; text-align: center; }
   .auth-gate-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
   .auth-gate-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.55; }
+  .auth-idioma { margin: -28px 0 22px; font-size: 13px; color: var(--muted); }
+  .auth-idioma a { color: var(--muted); text-decoration: none; padding: 4px 6px; }
+  .auth-idioma a.ativo, .idioma-btn.ativo { color: var(--accent); font-weight: 700; }
+  .idioma-btn { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .idioma-btn.ativo { border-color: var(--accent); }
   .auth-footer { font-size: 11px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
 
   /* ── AUTORIZAÇÃO DOS DADOS DE SAÚDE (RGPD) ── */
@@ -395,6 +400,7 @@
 <!-- ════════════════ AUTH GATE ════════════════ -->
 <div class="auth-gate" id="auth-gate">
   <div class="auth-gate-logo">Ci<span>clo</span></div>
+  <div class="auth-idioma"><a href="?lang=br" onclick="event.preventDefault();cicloIdioma.trocar('br')" data-lang="br">PT-BR</a> · <a href="?lang=pt" onclick="event.preventDefault();cicloIdioma.trocar('pt')" data-lang="pt">PT-PT</a></div>
   <div class="auth-gate-card">
     <div class="auth-gate-title" id="auth-title">Bem-vinda de volta</div>
     <p class="auth-gate-sub" id="auth-sub">Entre com seu e-mail e senha para acessar o app.</p>
@@ -409,7 +415,7 @@
     </div>
     <button class="btn-primary" id="auth-btn" onclick="handleAuthSubmit()" style="width:100%;padding:15px;font-size:15px">Entrar</button>
     <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted)">
-      Não tem conta? <span style="color:var(--accent);cursor:pointer;font-weight:600" onclick="toggleAuthMode()">Criar conta</span>
+      <span id="auth-toggle-pre">Não tem conta?</span> <span style="color:var(--accent);cursor:pointer;font-weight:600" onclick="toggleAuthMode()">Criar conta</span>
     </div>
     <p class="auth-footer">Seus dados ficam salvos na sua conta e aparecem iguais no celular e no computador. Só você vê.<br>Ao criar a conta, você aceita os <a href="termos/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Termos de Uso</a> e a <a href="privacidade/?lang=br" target="_blank" rel="noopener" style="color:var(--accent)">Política de Privacidade</a>.</p>
   </div>
@@ -846,6 +852,14 @@
   </div>
 
   <div class="card">
+    <div class="card-title">Idioma</div>
+    <div class="privacidade-botoes" style="flex-direction:row">
+      <button class="btn btn-sm idioma-btn" data-lang="br" onclick="cicloIdioma.trocar('br')" style="flex:1">🇧🇷 Português (Brasil)</button>
+      <button class="btn btn-sm idioma-btn" data-lang="pt" onclick="cicloIdioma.trocar('pt')" style="flex:1">🇵🇹 Português (Portugal)</button>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="card-title">Privacidade e conta</div>
     <div id="privacidade-info" class="privacidade-linha"></div>
     <div class="privacidade-botoes">
@@ -863,6 +877,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="pt-pt.js"></script>
 <script>
 // ══════════════════════════════════════════════
 // STORAGE (multi-profile)
@@ -3193,6 +3208,7 @@ function toggleAuthMode() {
   document.getElementById('auth-sub').textContent = isLogin ? 'Entre com seu e-mail e senha para acessar o app.' : 'Crie sua conta gratuita para começar.';
   document.getElementById('auth-btn').textContent = isLogin ? 'Entrar' : 'Criar conta';
   document.querySelector('#auth-gate [onclick="toggleAuthMode()"]').textContent = isLogin ? 'Criar conta' : 'Já tenho conta';
+  document.getElementById('auth-toggle-pre').textContent = isLogin ? 'Não tem conta?' : '';
   document.getElementById('auth-error').style.display = 'none';
 }
 function setAuthError(msg) {
@@ -3408,6 +3424,7 @@ async function baixarMeusDados() {
     perfis: dados.data ? (dados.data.dados.profiles || []) : getProfiles(),
   };
   if (semNuvem) pacote.aviso = 'Sem conexão com a nuvem: o arquivo tem só o que está salvo neste aparelho.';
+  if (window.cicloIdioma) { pacote.sobre = cicloIdioma.traduzir(pacote.sobre); if (pacote.aviso) pacote.aviso = cicloIdioma.traduzir(pacote.aviso); }
   const blob = new Blob([JSON.stringify(pacote, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -3467,7 +3484,7 @@ function abrirExcluirConta() {
     <p>Isso apaga <strong style="color:var(--text)">para sempre</strong> sua conta, seu e-mail de acesso e todos os seus dados no Ciclo. Não dá para desfazer.</p>
     <p>Quer guardar uma cópia antes? Baixe seus dados primeiro.</p>
     <p style="margin-bottom:6px">Para confirmar, escreva <strong style="color:var(--text)">EXCLUIR</strong> abaixo:</p>
-    <input type="text" id="excluir-confirma" autocomplete="off" autocapitalize="characters" oninput="document.getElementById('btn-excluir').disabled = this.value.trim().toUpperCase() !== 'EXCLUIR'">
+    <input type="text" id="excluir-confirma" autocomplete="off" autocapitalize="characters" oninput="document.getElementById('btn-excluir').disabled = !['EXCLUIR','ELIMINAR'].includes(this.value.trim().toUpperCase())">
     <div class="consent-acoes">
       <button class="btn btn-outline" onclick="baixarMeusDados()">⬇️ Baixar meus dados</button>
       <button class="btn btn-perigo" id="btn-excluir" onclick="excluirConta()" disabled>Excluir minha conta para sempre</button>
@@ -3503,6 +3520,11 @@ async function excluirConta() {
   document.getElementById('auth-sub').textContent = 'Sua conta e todos os seus dados foram excluídos. Obrigada por ter usado o Ciclo.';
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+  const l = window.cicloIdioma ? cicloIdioma.atual : 'br';
+  document.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('ativo', el.dataset.lang === l));
+  document.querySelectorAll('a[href*="?lang=br"]').forEach(a => { if (!a.dataset.lang) a.href = a.href.replace('?lang=br', '?lang=' + l); });
+});
 document.addEventListener('DOMContentLoaded', iniciarApp);
 </script>
 </body>
