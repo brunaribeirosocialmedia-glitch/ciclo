@@ -364,6 +364,30 @@
   .auth-gate-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
   .auth-gate-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.55; }
   .auth-footer { font-size: 11px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+
+  /* ── AUTORIZAÇÃO DOS DADOS DE SAÚDE (RGPD) ── */
+  .consent-gate { z-index: 3100; overflow-y: auto; justify-content: flex-start; padding: 32px 20px; }
+  .consent-gate .auth-gate-logo { margin-bottom: 24px; }
+  .consent-gate .auth-gate-card { text-align: left; max-width: 440px; padding: 26px 22px; }
+  .consent-lista { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .consent-lista li { font-size: 13px; line-height: 1.5; padding-left: 20px; position: relative; color: var(--text); }
+  .consent-lista li::before { content: ''; position: absolute; left: 4px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .consent-check { display: flex; gap: 11px; align-items: flex-start; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; margin-bottom: 10px; cursor: pointer; font-size: 13px; line-height: 1.45; }
+  .consent-check input { width: 19px; height: 19px; margin-top: 1px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+  .consent-acoes { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .consent-acoes .btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+  .consent-erro { color: var(--danger); font-size: 13px; margin-top: 10px; display: none; }
+  .privacidade-linha { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+  .privacidade-linha strong { color: var(--text); font-weight: 600; }
+  .privacidade-botoes { display: flex; flex-direction: column; gap: 9px; }
+  .privacidade-botoes .btn { text-align: left; }
+  .btn-perigo { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+  .modal-fundo { display: none; position: fixed; inset: 0; z-index: 3200; background: rgba(8, 8, 12, .78); align-items: center; justify-content: center; padding: 20px; }
+  .modal-fundo.open { display: flex; }
+  .modal-caixa { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+  .modal-caixa h3 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+  .modal-caixa p { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0 0 12px; }
+  .modal-caixa input[type=text] { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 12px 13px; font-size: 15px; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -389,6 +413,43 @@
     </div>
     <p class="auth-footer">Seus dados ficam salvos na sua conta e aparecem iguais no celular e no computador. Só você vê.</p>
   </div>
+</div>
+
+<!-- ════════════════ AUTORIZAÇÃO DOS DADOS DE SAÚDE (RGPD) ════════════════ -->
+<div class="auth-gate consent-gate" id="consent-gate">
+  <div class="auth-gate-logo">Ci<span>clo</span></div>
+  <div class="auth-gate-card" id="consent-pedido">
+    <div class="auth-gate-title">Antes de começar</div>
+    <p class="auth-gate-sub" style="margin-bottom:16px">Para montar seu treino, o Ciclo usa informações sobre a sua saúde: as datas e a duração do seu ciclo menstrual, a dor e o humor que você registra, seu peso e suas medidas. Pela lei europeia de proteção de dados (RGPD), essas informações são sensíveis, e só podemos usá-las com a sua autorização.</p>
+    <ul class="consent-lista">
+      <li>Usamos esses dados só para montar seu treino, suas refeições e os avisos da Lua.</li>
+      <li>Eles ficam guardados na sua conta, em servidores na União Europeia.</li>
+      <li>Não vendemos, não compartilhamos e não usamos seus dados para publicidade.</li>
+      <li>Você pode retirar esta autorização, baixar seus dados ou excluir sua conta quando quiser, na aba Perfil.</li>
+    </ul>
+    <label class="consent-check"><input type="checkbox" id="consent-saude" onchange="atualizarBotaoConsentimento()"><span>Autorizo o Ciclo a usar os meus dados de saúde para as finalidades acima.</span></label>
+    <label class="consent-check"><input type="checkbox" id="consent-idade" onchange="atualizarBotaoConsentimento()"><span>Tenho 18 anos ou mais.</span></label>
+    <div class="consent-acoes">
+      <button class="btn-primary" id="consent-btn" onclick="aceitarConsentimento()" disabled>Concordo e quero continuar</button>
+      <button class="btn-ghost" onclick="mostrarRecusa(true)">Agora não</button>
+    </div>
+    <div class="consent-erro" id="consent-erro"></div>
+  </div>
+  <div class="auth-gate-card" id="consent-recusa" style="display:none">
+    <div class="auth-gate-title">Tudo bem</div>
+    <p class="auth-gate-sub" style="margin-bottom:6px">Sem essa autorização o Ciclo não consegue montar seu treino, porque tudo nele depende das informações do seu ciclo. Nada foi guardado na nuvem.</p>
+    <p class="auth-gate-sub">Você pode voltar e autorizar quando quiser, sair da conta ou excluí-la de vez.</p>
+    <div class="consent-acoes">
+      <button class="btn-primary" onclick="mostrarRecusa(false)">Voltar e autorizar</button>
+      <button class="btn-ghost" onclick="sairSemConsentimento()">Sair da conta</button>
+      <button class="btn-ghost" style="color:var(--danger);border-color:var(--danger)" onclick="abrirExcluirConta()">Excluir minha conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- Janela de confirmação (retirar autorização, excluir conta) -->
+<div class="modal-fundo" id="modal-privacidade" onclick="if(event.target===this)fecharModalPrivacidade()">
+  <div class="modal-caixa" id="modal-privacidade-caixa"></div>
 </div>
 
 <!-- ════════════════ LANDING ════════════════ -->
@@ -781,6 +842,17 @@
     <div class="card-title">Alimentos que não gosto</div>
     <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Toca pra adicionar ou remover. O cardápio será filtrado.</p>
     <div id="profile-foods-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Privacidade e conta</div>
+    <div id="privacidade-info" class="privacidade-linha"></div>
+    <div class="privacidade-botoes">
+      <button class="btn btn-outline" onclick="baixarMeusDados()">⬇️ Baixar meus dados</button>
+      <button class="btn btn-outline" onclick="abrirRetirarConsentimento()">✋ Retirar autorização dos dados de saúde</button>
+      <button class="btn btn-perigo" onclick="abrirExcluirConta()">🗑️ Excluir minha conta</button>
+    </div>
+    <div id="privacidade-msg" class="privacidade-linha" style="margin:12px 0 0"></div>
   </div>
 </div>
 
@@ -1606,6 +1678,7 @@ async function logout() {
   await enviarNuvem();
   await sb.auth.signOut();
   limparDadosLocais();
+  localStorage.removeItem(ST_CONSENT);
   document.getElementById('app').classList.remove('active');
   showAuthGate();
 }
@@ -2931,6 +3004,7 @@ function renderChart() {
 // ══════════════════════════════════════════════
 function renderProfileTab() {
   renderAvisos();
+  renderPrivacidade();
   const p = getCurrentProfile();
   document.getElementById('profile-info').innerHTML = `
     <div class="profile-section-title">Identificação</div>
@@ -3150,10 +3224,13 @@ async function handleAuthSubmit() {
     if (error) throw error;
     if (!data.session) throw new Error('Conta criada! Abra o e-mail que enviamos e toque no link para entrar.');
     window._oauthName = email.split('@')[0];
-    await entrarNaConta(data.session.user);
+    usuarioAtual = data.session.user;
     hideAuthGate();
     document.getElementById('auth-password').value = '';
-    init();
+    if (await seguirComConta(usuarioAtual)) {
+      await entrarNaConta(usuarioAtual);
+      init();
+    }
   } catch (err) {
     setAuthError(traduzirErro(err.message || String(err)));
   }
@@ -3177,7 +3254,7 @@ async function obterSessao() {
 }
 async function iniciarApp() {
   const guardada = sessaoGuardada();
-  const jaConhecida = guardada && guardada.user && localStorage.getItem(ST_DONO) === guardada.user.id;
+  const jaConhecida = guardada && guardada.user && localStorage.getItem(ST_DONO) === guardada.user.id && consentimentoLocal(guardada.user.id);
   // Já entrou neste aparelho: abre na hora com os dados daqui e sincroniza depois
   if (jaConhecida) {
     usuarioAtual = guardada.user;
@@ -3190,9 +3267,240 @@ async function iniciarApp() {
     return showAuthGate();
   }
   usuarioAtual = sessao.user;
+  if (!(await seguirComConta(usuarioAtual))) return;
   if (localStorage.getItem(ST_DONO) !== usuarioAtual.id) { await entrarNaConta(usuarioAtual); init(); }
   else if (!jaConhecida || await puxarNuvem()) init();
 }
+
+// ══════════════════════════════════════════════
+// PRIVACIDADE (RGPD): autorização dos dados de saúde, baixar dados, excluir conta
+// ══════════════════════════════════════════════
+// A data e a hora da autorização ficam no servidor (tabela ciclo_consentimentos).
+// Subir CONSENT_VERSAO pede a autorização de novo a todo mundo (ex.: quando o texto mudar).
+const CONSENT_VERSAO = 1;
+const ST_CONSENT = 'ciclo_consentimento'; // "<id da conta>:<versão>" já autorizada neste aparelho
+let _consentResposta = null;
+let consentimentoAtivo = null; // { concedido_em } da nuvem, para mostrar no Perfil
+
+function consentimentoLocal(uid) { return localStorage.getItem(ST_CONSENT) === uid + ':' + CONSENT_VERSAO; }
+// Devolve o registro ativo, false se não há, ou null se não deu para saber (sem internet)
+async function consentimentoNaNuvem() {
+  const { data, error } = await sb.from('ciclo_consentimentos')
+    .select('concedido_em, versao').eq('tipo', 'dados_saude').is('revogado_em', null)
+    .gte('versao', CONSENT_VERSAO).order('concedido_em', { ascending: false }).limit(1);
+  if (error) { console.warn('[Ciclo] autorização', error.message); return null; }
+  return data[0] || false;
+}
+// Garante a autorização antes de usar a conta. Devolve false se a pessoa preferiu sair.
+async function seguirComConta(usuario) {
+  const registro = await consentimentoNaNuvem();
+  if (registro === null && consentimentoLocal(usuario.id)) return true;
+  if (registro) {
+    consentimentoAtivo = registro;
+    localStorage.setItem(ST_CONSENT, usuario.id + ':' + CONSENT_VERSAO);
+    return true;
+  }
+  // Sem autorização. Se os dados deste aparelho eram desta conta e sumiram da nuvem, a
+  // autorização foi retirada (talvez em outro aparelho): apaga a cópia daqui também.
+  // Dados sem dono (servidor antigo) e contas de antes desta tela ficam como estão.
+  if (localStorage.getItem(ST_DONO) === usuario.id) {
+    const { data, error } = await sb.from('ciclo_dados').select('usuario_id').maybeSingle();
+    if (!error && !data) limparDadosLocais();
+  }
+  localStorage.removeItem(ST_CONSENT);
+  return pedirConsentimento();
+}
+function pedirConsentimento() {
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('landing').style.display = 'none';
+  hideAuthGate();
+  ['consent-saude', 'consent-idade'].forEach(id => { document.getElementById(id).checked = false; });
+  atualizarBotaoConsentimento();
+  document.getElementById('consent-erro').style.display = 'none';
+  mostrarRecusa(false);
+  document.getElementById('consent-gate').classList.add('open');
+  return new Promise(ok => { _consentResposta = ok; });
+}
+function atualizarBotaoConsentimento() {
+  document.getElementById('consent-btn').disabled =
+    !(document.getElementById('consent-saude').checked && document.getElementById('consent-idade').checked);
+}
+function mostrarRecusa(sim) {
+  document.getElementById('consent-pedido').style.display = sim ? 'none' : '';
+  document.getElementById('consent-recusa').style.display = sim ? '' : 'none';
+  document.getElementById('consent-gate').scrollTop = 0;
+}
+function fecharConsentimento(resposta) {
+  document.getElementById('consent-gate').classList.remove('open');
+  const ok = _consentResposta;
+  _consentResposta = null;
+  if (ok) ok(resposta);
+}
+async function aceitarConsentimento() {
+  const btn = document.getElementById('consent-btn');
+  const erro = document.getElementById('consent-erro');
+  btn.disabled = true;
+  btn.textContent = 'Salvando…';
+  erro.style.display = 'none';
+  const { data, error } = await sb.rpc('ciclo_dar_consentimento', { p_versao: CONSENT_VERSAO });
+  btn.textContent = 'Concordo e quero continuar';
+  if (error) {
+    erro.textContent = 'Não consegui salvar. ' + traduzirErro(error.message);
+    erro.style.display = 'block';
+    atualizarBotaoConsentimento();
+    return;
+  }
+  consentimentoAtivo = { concedido_em: data, versao: CONSENT_VERSAO };
+  localStorage.setItem(ST_CONSENT, usuarioAtual.id + ':' + CONSENT_VERSAO);
+  fecharConsentimento(true);
+}
+async function sairSemConsentimento() {
+  await sb.auth.signOut();
+  usuarioAtual = null;
+  localStorage.removeItem(ST_CONSENT);
+  fecharConsentimento(false);
+  showAuthGate();
+}
+
+function dataHora(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+async function renderPrivacidade() {
+  const el = document.getElementById('privacidade-info');
+  if (!el) return;
+  const conta = usuarioAtual && usuarioAtual.email ? 'Conta: <strong>' + escHtml(usuarioAtual.email) + '</strong>.<br>' : '';
+  const mostrar = reg => {
+    el.innerHTML = conta + (reg
+      ? 'Você autorizou o uso dos seus dados de saúde em <strong>' + dataHora(reg.concedido_em) + '</strong>.'
+      : 'Você autorizou o uso dos seus dados de saúde.');
+  };
+  mostrar(consentimentoAtivo);
+  if (!consentimentoAtivo && usuarioAtual) {
+    const reg = await consentimentoNaNuvem();
+    if (reg) { consentimentoAtivo = reg; mostrar(reg); }
+  }
+}
+function avisoPrivacidade(texto) {
+  const el = document.getElementById('privacidade-msg');
+  if (el) el.textContent = texto;
+}
+
+async function baixarMeusDados() {
+  if (!usuarioAtual) return;
+  avisoPrivacidade('Preparando o arquivo…');
+  await enviarNuvem();
+  const [dados, autorizacoes, aparelhos] = await Promise.all([
+    sb.from('ciclo_dados').select('dados, atualizado_em').maybeSingle(),
+    sb.from('ciclo_consentimentos').select('tipo, versao, concedido_em, revogado_em').order('concedido_em'),
+    sb.from('ciclo_push_aparelhos').select('endpoint, criado_em'),
+  ]);
+  const semNuvem = dados.error || autorizacoes.error || aparelhos.error;
+  const pacote = {
+    sobre: 'Seus dados no Ciclo, em formato JSON (pode ser aberto em qualquer editor de texto).',
+    gerado_em: new Date().toISOString(),
+    conta: { id: usuarioAtual.id, email: usuarioAtual.email || null, criada_em: usuarioAtual.created_at || null },
+    autorizacoes: autorizacoes.data || [],
+    aparelhos_com_avisos: (aparelhos.data || []).map(a => ({ navegador: a.endpoint.split('/').slice(0, 3).join('/'), ligado_em: a.criado_em })),
+    ultima_atualizacao_na_nuvem: dados.data ? dados.data.atualizado_em : null,
+    perfis: dados.data ? (dados.data.dados.profiles || []) : getProfiles(),
+  };
+  if (semNuvem) pacote.aviso = 'Sem conexão com a nuvem: o arquivo tem só o que está salvo neste aparelho.';
+  const blob = new Blob([JSON.stringify(pacote, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ciclo-meus-dados-' + todayKey() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  avisoPrivacidade(semNuvem ? 'Arquivo baixado só com os dados deste aparelho (sem conexão com a nuvem).' : 'Arquivo baixado. Ele fica na pasta de downloads do aparelho.');
+}
+
+function abrirModalPrivacidade(html) {
+  document.getElementById('modal-privacidade-caixa').innerHTML = html;
+  document.getElementById('modal-privacidade').classList.add('open');
+}
+function fecharModalPrivacidade() {
+  document.getElementById('modal-privacidade').classList.remove('open');
+}
+function abrirRetirarConsentimento() {
+  abrirModalPrivacidade(`
+    <h3>Retirar autorização</h3>
+    <p>Sem a sua autorização, o Ciclo não pode mais usar seus dados de saúde. Por isso, ao retirar, <strong style="color:var(--text)">apagamos da nuvem e deste aparelho</strong> seus perfis, ciclo, registros, treinos, medidas e os avisos da Lua.</p>
+    <p>Sua conta continua existindo, vazia. Se quiser voltar a usar, é só autorizar de novo e começar do zero.</p>
+    <p>Quer guardar uma cópia antes? Toque em "Baixar meus dados" primeiro.</p>
+    <div class="consent-acoes">
+      <button class="btn btn-outline" onclick="baixarMeusDados()">⬇️ Baixar meus dados</button>
+      <button class="btn btn-perigo" id="btn-retirar" onclick="retirarConsentimento()">Retirar e apagar meus dados</button>
+      <button class="btn-ghost" onclick="fecharModalPrivacidade()">Cancelar</button>
+    </div>
+    <div class="consent-erro" id="retirar-erro"></div>`);
+}
+async function retirarConsentimento() {
+  const btn = document.getElementById('btn-retirar');
+  btn.disabled = true;
+  btn.textContent = 'Apagando…';
+  await desligarAvisos();
+  const { error } = await sb.rpc('ciclo_retirar_consentimento');
+  if (error) {
+    btn.disabled = false;
+    btn.textContent = 'Retirar e apagar meus dados';
+    const e = document.getElementById('retirar-erro');
+    e.textContent = 'Não consegui retirar agora. ' + traduzirErro(error.message);
+    e.style.display = 'block';
+    return;
+  }
+  clearTimeout(timerEnvio);
+  limparDadosLocais();
+  localStorage.removeItem(ST_CONSENT);
+  consentimentoAtivo = null;
+  fecharModalPrivacidade();
+  if (await pedirConsentimento()) { await entrarNaConta(usuarioAtual); init(); }
+}
+function abrirExcluirConta() {
+  abrirModalPrivacidade(`
+    <h3>Excluir minha conta</h3>
+    <p>Isso apaga <strong style="color:var(--text)">para sempre</strong> sua conta, seu e-mail de acesso e todos os seus dados no Ciclo. Não dá para desfazer.</p>
+    <p>Quer guardar uma cópia antes? Baixe seus dados primeiro.</p>
+    <p style="margin-bottom:6px">Para confirmar, escreva <strong style="color:var(--text)">EXCLUIR</strong> abaixo:</p>
+    <input type="text" id="excluir-confirma" autocomplete="off" autocapitalize="characters" oninput="document.getElementById('btn-excluir').disabled = this.value.trim().toUpperCase() !== 'EXCLUIR'">
+    <div class="consent-acoes">
+      <button class="btn btn-outline" onclick="baixarMeusDados()">⬇️ Baixar meus dados</button>
+      <button class="btn btn-perigo" id="btn-excluir" onclick="excluirConta()" disabled>Excluir minha conta para sempre</button>
+      <button class="btn-ghost" onclick="fecharModalPrivacidade()">Cancelar</button>
+    </div>
+    <div class="consent-erro" id="excluir-erro"></div>`);
+}
+async function excluirConta() {
+  const btn = document.getElementById('btn-excluir');
+  btn.disabled = true;
+  btn.textContent = 'Excluindo…';
+  await desligarAvisos();
+  const { data, error } = await sb.functions.invoke('ciclo-conta', { body: { acao: 'excluir' } });
+  if (error || !data || !data.ok) {
+    btn.disabled = false;
+    btn.textContent = 'Excluir minha conta para sempre';
+    const e = document.getElementById('excluir-erro');
+    e.textContent = (data && data.erro) || 'Não consegui excluir agora. Confira a internet e tente de novo.';
+    e.style.display = 'block';
+    return;
+  }
+  clearTimeout(timerEnvio);
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  limparDadosLocais();
+  localStorage.removeItem(ST_CONSENT);
+  usuarioAtual = null;
+  consentimentoAtivo = null;
+  fecharModalPrivacidade();
+  fecharConsentimento(false);
+  document.getElementById('app').classList.remove('active');
+  showAuthGate();
+  if (_authMode !== 'login') toggleAuthMode();
+  document.getElementById('auth-sub').textContent = 'Sua conta e todos os seus dados foram excluídos. Obrigada por ter usado o Ciclo.';
+}
+
 document.addEventListener('DOMContentLoaded', iniciarApp);
 </script>
 </body>
