@@ -516,7 +516,7 @@
       <h2>Seu ciclo menstrual</h2>
       <p class="ob-hint">Quando começou sua última menstruação? Isso permite o app adaptar tudo às suas fases.</p>
       <div class="field-group"><label>Primeiro dia da última menstruação</label><input type="date" id="ob-cycle-start" /></div>
-      <div class="field-group"><label>Duração média do ciclo (dias)</label><input type="number" id="ob-cycle-length" value="28" min="21" max="35" /></div>
+      <div class="field-group"><label>Duração média do ciclo (dias)</label><input type="number" id="ob-cycle-length" value="28" min="21" max="60" /></div>
       <div class="ob-actions">
         <button class="ob-back" onclick="prevStep(7)">Voltar</button>
         <button class="ob-skip" onclick="finishOnboarding(true)">Pular</button>
@@ -617,7 +617,7 @@
     <div class="card-title">Rastrear ciclo</div>
     <div class="field-row" style="margin-bottom:10px">
       <div class="input-group"><label>Início do ciclo</label><input type="date" id="cycle-start-input" /></div>
-      <div class="input-group"><label>Duração (dias)</label><input type="number" id="cycle-length-input" value="28" min="21" max="35" /></div>
+      <div class="input-group"><label>Duração (dias)</label><input type="number" id="cycle-length-input" value="28" min="21" max="60" /></div>
     </div>
     <button class="btn btn-sm" onclick="saveCycle()">Salvar</button>
   </div>
@@ -1507,7 +1507,7 @@ function prevStep(from) {
 function finishOnboarding(skipCycle) {
   if (!skipCycle) {
     const start = document.getElementById('ob-cycle-start').value;
-    const length = parseInt(document.getElementById('ob-cycle-length').value) || 28;
+    const length = duracaoCicloValida(document.getElementById('ob-cycle-length').value);
     if (start) {
       obData.cycle_data = { start, length };
     } else {
@@ -1630,15 +1630,36 @@ function getCurrentPhase() {
   const today = new Date(); today.setHours(0,0,0,0);
   const diffDays = Math.floor((today - start) / 86400000);
   if (diffDays < 0) return null;
-  const d = (diffDays % p.cycle_data.length) + 1;
-  if (d <= 5) return { phase: PHASES[0], day: d };
-  if (d <= 13) return { phase: PHASES[1], day: d };
-  if (d <= 16) return { phase: PHASES[2], day: d };
+  const L = duracaoCicloValida(p.cycle_data.length);
+  const d = (diffDays % L) + 1;
+  const lim = limitesDasFases(L);
+  if (d <= lim.menstrual) return { phase: PHASES[0], day: d };
+  if (d <= lim.folicular) return { phase: PHASES[1], day: d };
+  if (d <= lim.ovulatoria) return { phase: PHASES[2], day: d };
   return { phase: PHASES[3], day: d };
 }
+// Ciclos de 21 a 60 dias. A fase lútea dura ~14 dias em quase todo ciclo; o que
+// estica ou encurta é a folicular. Com 28 dias fica igual a antes (1–5, 6–13, 14–16, 17–28).
+function duracaoCicloValida(v) {
+  const n = parseInt(v, 10);
+  if (!n) return 28;
+  return Math.min(60, Math.max(21, n));
+}
+function limitesDasFases(L) {
+  const ovIni = Math.max(7, L - 14);
+  return { menstrual: 5, folicular: ovIni - 1, ovulatoria: ovIni + 2, total: L };
+}
+function diasDaFase(id, L) {
+  const lim = limitesDasFases(duracaoCicloValida(L));
+  const faixa = { menstrual: [1, lim.menstrual], folicular: [lim.menstrual + 1, lim.folicular],
+    ovulatoria: [lim.folicular + 1, lim.ovulatoria], lutea: [lim.ovulatoria + 1, lim.total] }[id];
+  if (!faixa) return '';
+  return faixa[0] === faixa[1] ? `Dia ${faixa[0]}` : `Dias ${faixa[0]}–${faixa[1]}`;
+}
+function duracaoDoPerfil() { const p = getCurrentProfile(); return p && p.cycle_data ? p.cycle_data.length : 28; }
 function saveCycle() {
   const start = document.getElementById('cycle-start-input').value;
-  const length = parseInt(document.getElementById('cycle-length-input').value) || 28;
+  const length = duracaoCicloValida(document.getElementById('cycle-length-input').value);
   if (!start) return alert('Selecione a data de início.');
   updateCurrentProfile({ cycle_data: { start, length } });
   buildEverything();
@@ -2221,7 +2242,7 @@ function refreshDashboardPhase() {
     <div class="ph-icon">${phase.icon}</div>
     <div><div class="ph-title" style="color:${phase.color}">${phase.name} — ${phase.energy}</div>
     <div class="ph-sub">${phase.desc}</div>
-    <div class="ph-day">Dia ${day} do ciclo · ${phase.days}</div></div></div>`;
+    <div class="ph-day">Dia ${day} do ciclo · ${diasDaFase(phase.id, duracaoDoPerfil())}</div></div></div>`;
   badge.textContent = phase.icon + ' ' + phase.name;
   badge.style.background = phase.bg;
   badge.style.color = phase.color;
@@ -2250,7 +2271,7 @@ function refreshCycleUI() {
     const isCur = cur && cur.phase.id === ph.id;
     return `<div class="phase-card ${isCur ? 'current' : ''}" style="background:${ph.bg};border-color:${isCur ? ph.color : ph.border}">
       <div class="phase-card-title" style="color:${ph.color}">${ph.icon} ${ph.name} ${isCur ? '← você está aqui' : ''}</div>
-      <div class="phase-card-days" style="color:${ph.color}">${ph.days} · Energia: ${ph.energy}</div>
+      <div class="phase-card-days" style="color:${ph.color}">${diasDaFase(ph.id, duracaoDoPerfil())} · Energia: ${ph.energy}</div>
       <div class="phase-card-body">${ph.desc}</div>
     </div>`;
   }).join('');
