@@ -363,6 +363,11 @@
   .auth-gate-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; width: 100%; max-width: 380px; text-align: center; }
   .auth-gate-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
   .auth-gate-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.55; }
+  .aviso-regras { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
+  .aviso-regras summary { cursor: pointer; color: var(--text); font-weight: 600; }
+  .aviso-regras p { margin: 8px 0 0; line-height: 1.55; }
+  .aviso-regras strong { color: var(--text); }
+  .aviso-regras a { color: var(--accent); }
   .auth-idioma { margin: -28px 0 22px; font-size: 13px; color: var(--muted); }
   .auth-idioma a { color: var(--muted); text-decoration: none; padding: 4px 6px; }
   .auth-idioma a.ativo, .idioma-btn.ativo { color: var(--accent); font-weight: 700; }
@@ -670,6 +675,8 @@
     <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px">
       Gerado especialmente pra você hoje. Considera sua fase do ciclo, objetivo, dor e o que você treinou nos últimos dias.
     </p>
+
+    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou e seus treinos recentes.</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
     <div id="retomada-status"></div>
     <label class="check-row" style="margin-bottom:10px"><input type="checkbox" id="pref-corda" onchange="alternarCorda(this.checked)"><span style="font-size:13px">🪢 Gosto de pular corda: incluir nos treinos</span></label>
     <button class="btn btn-outline" onclick="regenerateWorkout()" style="margin-bottom:14px">↻ Gerar outro treino</button>
@@ -715,6 +722,8 @@
     <p style="font-size:12px;color:var(--muted);margin-bottom:14px">
       Três opções de cardápio. Escolha a que te apetece mais hoje. Já filtrado pelos seus gostos.
     </p>
+
+    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou e seus treinos recentes. As refeições também respeitam os alimentos que você marcou como "não gosto".</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
     <div class="menu-options" id="menu-options"></div>
     <button class="btn btn-outline" onclick="regenerateMenus()" style="margin-top:6px">↻ Gerar novas opções</button>
   </div>
