@@ -463,7 +463,7 @@
     <div class="landing-pillars">
       <div class="pillar">
         <div class="pillar-icon">🌙</div>
-        <div><div class="pillar-title">Adapta ao seu ciclo</div><div class="pillar-desc">Treino e nutrição que mudam de acordo com a fase hormonal</div></div>
+        <div><div class="pillar-title">Adapta ao seu ciclo</div><div class="pillar-desc">Treino e alimentação que mudam de acordo com a fase do ciclo</div></div>
       </div>
       <div class="pillar">
         <div class="pillar-icon">🎯</div>
@@ -500,7 +500,7 @@
 
     <div class="ob-step" data-step="2">
       <h2>Suas medidas básicas</h2>
-      <p class="ob-hint">Pra calcular suas calorias e proteínas ideais.</p>
+      <p class="ob-hint">Pra estimar quanto comer de calorias e proteína.</p>
       <div class="field-row">
         <div class="field-group"><label>Altura (cm)</label><input type="number" id="ob-height" placeholder="Ex: 165" min="120" max="220" /></div>
         <div class="field-group"><label>Peso atual (kg)</label><input type="number" id="ob-weight" step="0.1" placeholder="Ex: 65" /></div>
@@ -1056,9 +1056,9 @@ const EX_LIBRARY = {
     { icon: '🧘', name: 'Saudação ao sol', muscle: 'Corpo todo', sets: { leve: '5 rounds', medio: '8 rounds', forte: '10 rounds' }, tip: 'Lento, foco na respiração' },
     { icon: '🌿', name: 'Postura da criança', muscle: 'Lombar / Quadril', sets: { leve: '2min', medio: '90s', forte: '60s' }, tip: 'Bacia afunda no calcanhar' },
     { icon: '🧘', name: 'Gato-vaca', muscle: 'Coluna', sets: { leve: '3x 8', medio: '3x 10', forte: '3x 12' }, tip: 'Respira em cada movimento' },
-    { icon: '🌀', name: 'Pomba (pigeon pose)', muscle: 'Quadril', sets: { leve: '90s cada', medio: '60s cada', forte: '45s cada' }, tip: 'Abre quadril, alivia cólicas' },
-    { icon: '🌀', name: 'Torção deitada', muscle: 'Coluna / Oblíquos', sets: { leve: '90s cada', medio: '60s cada', forte: '45s cada' }, tip: 'Alivia tensão lombar' },
-    { icon: '😌', name: 'Pernas na parede', muscle: 'Circulação', sets: { leve: '5min', medio: '5min', forte: '5min' }, tip: 'Reduz inchaço nas pernas' },
+    { icon: '🌀', name: 'Pomba (pigeon pose)', muscle: 'Quadril', sets: { leve: '90s cada', medio: '60s cada', forte: '45s cada' }, tip: 'Alonga o quadril. Gostoso nos dias de cólica' },
+    { icon: '🌀', name: 'Torção deitada', muscle: 'Coluna / Oblíquos', sets: { leve: '90s cada', medio: '60s cada', forte: '45s cada' }, tip: 'Solta a lombar' },
+    { icon: '😌', name: 'Pernas na parede', muscle: 'Circulação', sets: { leve: '5min', medio: '5min', forte: '5min' }, tip: 'Sensação de pernas mais leves' },
     { icon: '🧘', name: 'Cachorro olhando pra baixo', muscle: 'Corpo todo', sets: { leve: '90s', medio: '60s', forte: '45s' }, tip: 'Alonga toda a parte de trás' },
     { icon: '🦵', name: 'Alongamento da frente do quadril (ajoelhada)', muscle: 'Quadril / Lombar', sets: { leve: '45s cada', medio: '45s cada', forte: '60s cada' }, tip: 'Joelho de trás numa almofada' },
     { icon: '🧘', name: 'Alongamento de posterior sentada', muscle: 'Posterior de coxa', sets: { leve: '45s cada', medio: '45s cada', forte: '60s cada' }, tip: 'Coluna reta, incline a partir do quadril' },
@@ -1073,37 +1073,37 @@ const EX_LIBRARY = {
 // Cycle phases
 const PHASES = [
   { id: 'menstrual', name: 'Menstrual', days: 'Dias 1–5', icon: '🩸', color: '#f87171', bg: '#3b0f0f', border: '#f8717155', energy: 'Baixa',
-    desc: 'Estrogênio e progesterona no mínimo. Corpo pedindo descanso.',
+    desc: 'Estrogênio e progesterona costumam estar mais baixos. Muitas mulheres sentem menos energia.',
     workout: 'Sessões suaves: mobilidade, yoga, caminhada. Evite HIIT.',
-    nutrition: 'Ferro (feijão, espinafre, carne vermelha), vitamina C, magnésio e gengibre anti-inflamatório.',
-    skin: 'Pele pode ficar mais oleosa. Aumente hidratação.',
-    sleep: 'Sono pode estar mais difícil. Magnésio e camomila ajudam.',
+    nutrition: 'Alimentos com ferro (feijão, espinafre, carne vermelha), vitamina C, magnésio e um chá de gengibre.',
+    skin: 'A pele pode ficar mais oleosa. Capriche na água.',
+    sleep: 'O sono pode ficar mais difícil. Um chá de camomila à noite é um bom ritual.',
     intensity: 'leve',
-    checks: ['Priorizar descanso', 'Alimentos ricos em ferro', 'Chá de camomila', 'Evitar exercícios intensos', 'Bolsa quente pra cólicas', 'Dormir antes das 23h'] },
+    checks: ['Priorizar descanso', 'Alimentos ricos em ferro', 'Chá de camomila', 'Evitar exercícios intensos', 'Bolsa quente se tiver cólica', 'Dormir antes das 23h'] },
   { id: 'folicular', name: 'Folicular', days: 'Dias 6–13', icon: '🌱', color: '#34d399', bg: '#0f3727', border: '#34d39955', energy: 'Crescendo',
-    desc: 'Estrogênio subindo. Disposição aumentando.',
+    desc: 'Estrogênio subindo. Muitas mulheres sentem mais disposição.',
     workout: 'Treinos normais ou progressivos. Aumente carga, séries ou variações.',
     nutrition: 'Proteína alta. Carboidratos complexos pré-treino.',
-    skin: 'Pele melhora. Mantenha vitamina C e ômega-3.',
-    sleep: 'Sono melhora. Fixe horários regulares.',
+    skin: 'A pele costuma ficar mais bonita. Mantenha frutas com vitamina C e peixes.',
+    sleep: 'O sono costuma melhorar. Bom momento para fixar horários.',
     intensity: 'medio',
     checks: ['Treino completo com progressão', 'Proteína em cada refeição', '2,5L de água', 'Aumentar carga ou repetições', 'Sol 10–15min', 'Dormir 7–8h'] },
   { id: 'ovulatoria', name: 'Ovulatória', days: 'Dias 14–16', icon: '⚡', color: '#fbbf24', bg: '#3b2f0a', border: '#fbbf2455', energy: 'Pico',
-    desc: 'Pico de estrogênio + testosterona. Força no máximo.',
+    desc: 'Estrogênio no ponto mais alto. Muitas mulheres se sentem mais fortes.',
     workout: 'Alta intensidade. Novos desafios, mais séries, menos descanso.',
-    nutrition: 'Aumente proteína e carboidratos. Auge da síntese proteica.',
-    skin: 'Pele no melhor estado. Antioxidantes (vitamina C, E).',
-    sleep: 'Sono mais superficial. Ambiente fresco e escuro.',
+    nutrition: 'Capriche na proteína e nos carboidratos para acompanhar os treinos mais fortes.',
+    skin: 'A pele costuma estar no melhor momento. Frutas coloridas no prato.',
+    sleep: 'O sono pode ficar mais leve. Quarto fresco e escuro ajuda.',
     intensity: 'forte',
     checks: ['Treino de alta intensidade', 'Progressão nos exercícios', 'Proteína >100g', 'Hidratação reforçada', 'Exercício ao ar livre', 'Descanso de qualidade'] },
   { id: 'lutea', name: 'Lútea', days: 'Dias 17–28', icon: '🌙', color: '#c084fc', bg: '#2a1a4e', border: '#c084fc55', energy: 'Declínio',
-    desc: 'Progesterona dominante, depois queda. TPM pode aparecer.',
+    desc: 'A progesterona sobe e depois cai. Sintomas de TPM podem aparecer.',
     workout: 'Início: normal sem máximo esforço. Final: reduza intensidade.',
-    nutrition: 'Magnésio e B6 pra TPM. Reduza sódio e cafeína.',
-    skin: 'Pele mais oleosa. Aumente ômega-3, reduza lácteos.',
-    sleep: 'Sono mais interrompido. Camomila, magnésio, sem cafeína após 13h.',
+    nutrition: 'Alimentos com magnésio (castanhas, banana, cacau). Vá com calma no sal e no café.',
+    skin: 'A pele pode ficar mais oleosa. Limpeza suave e muita água.',
+    sleep: 'O sono pode ficar mais agitado. Camomila à noite e café só até as 13h.',
     intensity: 'medio',
-    checks: ['Treino moderado', 'Alimentos com magnésio', 'Sem cafeína após 13h', 'Dormir antes das 23h', 'Reduzir sódio', 'Respiração se TPM'] }
+    checks: ['Treino moderado', 'Alimentos com magnésio', 'Sem cafeína após 13h', 'Dormir antes das 23h', 'Menos sal', 'Respiração calma se bater a TPM'] }
 ];
 
 // Meal library with ingredients tags for filtering
@@ -1117,10 +1117,10 @@ const MEAL_LIBRARY = {
     { name: 'Vitamina de whey, banana, aveia e pasta de amendoim', ingredients: ['Whey protein','Banana','Aveia','Pasta de amendoim'], tip: 'Café da manhã líquido pós-treino' }
   ],
   lancheManha: [
-    { name: 'Iogurte grego com castanhas + 1 fruta', ingredients: ['Iogurte grego','Castanha de caju','Maçã'], tip: 'Zinco e probióticos' },
+    { name: 'Iogurte grego com castanhas + 1 fruta', ingredients: ['Iogurte grego','Castanha de caju','Maçã'], tip: 'Com zinco e iogurte' },
     { name: '1 maçã + 1 colher de pasta de amendoim', ingredients: ['Maçã','Pasta de amendoim'], tip: 'Fibra + gordura boa' },
     { name: '1 banana + 1 castanha-do-pará + 2 amêndoas', ingredients: ['Banana','Castanha-do-pará','Amêndoa'], tip: 'Selênio diário' },
-    { name: 'Mix de frutas vermelhas + iogurte natural', ingredients: ['Blueberry','Morango','Iogurte grego'], tip: 'Antioxidantes potentes' },
+    { name: 'Mix de frutas vermelhas + iogurte natural', ingredients: ['Blueberry','Morango','Iogurte grego'], tip: 'Colorido e refrescante' },
     { name: 'Ovo cozido + 1 fruta', ingredients: ['Ovos','Mamão'], tip: 'Proteína prática' }
   ],
   almoco: [
@@ -1141,9 +1141,9 @@ const MEAL_LIBRARY = {
     { name: 'Iogurte com aveia e banana', ingredients: ['Iogurte grego','Aveia','Banana'], tip: 'Pra quem prefere algo cremoso' }
   ],
   jantar: [
-    { name: '150g de salmão grelhado + batata-doce + brócolis no vapor', ingredients: ['Salmão','Batata-doce','Brócolis'], tip: 'Ômega-3 pra recuperação muscular' },
+    { name: '150g de salmão grelhado + batata-doce + brócolis no vapor', ingredients: ['Salmão','Batata-doce','Brócolis'], tip: 'Peixe com ômega-3' },
     { name: '150g de peito de peru + arroz + salada verde', ingredients: ['Peito de peru','Arroz integral','Alface','Rúcula'], tip: 'Proteína magra rápida' },
-    { name: 'Omelete de 3 ovos com cogumelos + salada', ingredients: ['Ovos','Alface','Tomate'], tip: 'Triptofano favorece melatonina' },
+    { name: 'Omelete de 3 ovos com cogumelos + salada', ingredients: ['Ovos','Alface','Tomate'], tip: 'Jantar leve e com proteína' },
     { name: 'Frango grelhado + batata inglesa + abobrinha', ingredients: ['Frango','Batata inglesa','Abobrinha'], tip: 'Refeição leve mas substancial' },
     { name: 'Atum em conserva + arroz + salada de pepino', ingredients: ['Atum','Arroz integral','Pepino','Tomate'], tip: 'Prática e proteica' },
     { name: 'Tofu grelhado + quinoa + legumes refogados', ingredients: ['Tofu','Quinoa','Abobrinha','Cenoura'], tip: 'Vegetariana completa' },
@@ -1151,10 +1151,10 @@ const MEAL_LIBRARY = {
     { name: 'Carne magra + macarrão integral + molho de tomate + queijo', ingredients: ['Carne vermelha magra','Macarrão integral','Tomate','Queijo cottage'], tip: 'Versão saudável da massa' }
   ],
   ceia: [
-    { name: 'Chá de camomila + 2 castanhas', ingredients: ['Castanha de caju'], tip: 'Relaxa pra dormir' },
+    { name: 'Chá de camomila + 2 castanhas', ingredients: ['Castanha de caju'], tip: 'Quentinho antes de dormir' },
     { name: 'Iogurte grego com 1 colher de mel', ingredients: ['Iogurte grego'], tip: 'Proteína lenta noturna' },
     { name: '1 fatia de queijo cottage + 1 castanha-do-pará', ingredients: ['Queijo cottage','Castanha-do-pará'], tip: 'Selênio + caseína' },
-    { name: 'Chá de maracujá + 1 maçã', ingredients: ['Maçã'], tip: 'Calmante natural' }
+    { name: 'Chá de maracujá + 1 maçã', ingredients: ['Maçã'], tip: 'Ritual tranquilo da noite' }
   ]
 };
 
@@ -1803,7 +1803,7 @@ function renderPainAdaptNotice() {
   if (pain !== null && pain !== undefined) {
     if (pain >= 8) msgs.push(`<div class="pain-adapt-notice">🤲 Sua dor está muito intensa hoje. Recomendo descansar ou só fazer respiração e alongamento bem leve. Seu corpo precisa disso mais que de treino.</div>`);
     else if (pain >= 5) msgs.push(`<div class="pain-adapt-notice">🌿 Dor considerável hoje. Adaptei seu treino pra mobilidade e movimento leve. Caminhada também é uma boa opção.</div>`);
-    else if (pain >= 3) msgs.push(`<div class="pain-adapt-notice" style="background:#3b2008;border-color:var(--accent4);color:var(--accent4)">💛 Dor leve detectada. Reduzi um pouco a intensidade do treino. Vai com calma.</div>`);
+    else if (pain >= 3) msgs.push(`<div class="pain-adapt-notice" style="background:#3b2008;border-color:var(--accent4);color:var(--accent4)">💛 Você marcou dor leve. Deixei o treino um pouco mais leve. Vai com calma.</div>`);
   }
   if (mood === 'cansada') msgs.push(`<div class="pain-adapt-notice" style="background:#1e2150;border-color:var(--accent2);color:var(--accent2)">😪 Você está cansada hoje. Reduzi a intensidade do treino pra não te sobrecarregar.</div>`);
   else if (mood === 'triste') msgs.push(`<div class="pain-adapt-notice" style="background:#2a1a4e;border-color:var(--accent);color:var(--accent)">💜 Dia difícil. O treino foi suavizado. Movimento libera endorfina — vai no seu ritmo.</div>`);
@@ -2775,13 +2775,13 @@ function buildNutritionStats() {
 
 const SUPERFOODS = [
   { icon: '🐟', name: 'Salmão', tags: ['Pele','Sono','Músculo'], desc: 'Ômega-3, proteína completa, vitamina D' },
-  { icon: '🥚', name: 'Ovos', tags: ['Músculo','Sono'], desc: 'Proteína completa, triptofano pra melatonina' },
+  { icon: '🥚', name: 'Ovos', tags: ['Músculo','Sono'], desc: 'Proteína completa e triptofano' },
   { icon: '🥑', name: 'Abacate', tags: ['Pele','Sono'], desc: 'Vitamina E, magnésio, gordura boa' },
-  { icon: '🫐', name: 'Blueberry', tags: ['Anti-ox'], desc: 'Antioxidantes que combatem radicais livres' },
-  { icon: '🥦', name: 'Brócolis', tags: ['Pele','Saúde'], desc: 'Vitamina C (colágeno), ferro, folato' },
-  { icon: '🌰', name: 'Castanha-do-pará', tags: ['Sono'], desc: '1 unidade/dia = selênio pra tireoide' },
-  { icon: '🫘', name: 'Feijão', tags: ['Ferro','Ciclo'], desc: 'Ferro vegetal fundamental na menstruação' },
-  { icon: '🐠', name: 'Sardinha', tags: ['Ômega-3'], desc: 'Anti-inflamatória, vitamina D e cálcio' }
+  { icon: '🫐', name: 'Blueberry', tags: ['Anti-ox'], desc: 'Fruta colorida, ótima no lanche' },
+  { icon: '🥦', name: 'Brócolis', tags: ['Pele','Saúde'], desc: 'Fonte de vitamina C, ferro e folato' },
+  { icon: '🌰', name: 'Castanha-do-pará', tags: ['Sono'], desc: '1 unidade por dia já tem bastante selênio' },
+  { icon: '🫘', name: 'Feijão', tags: ['Ferro','Ciclo'], desc: 'Fonte de ferro, boa pedida na menstruação' },
+  { icon: '🐠', name: 'Sardinha', tags: ['Ômega-3'], desc: 'Ômega-3, vitamina D e cálcio' }
 ];
 function buildSuperfoods() {
   const p = getCurrentProfile();
@@ -2793,26 +2793,26 @@ function buildSuperfoods() {
 }
 
 const SLEEP_TIPS = [
-  { icon: '🌙', title: 'Desligue telas 1h antes', body: 'A luz azul inibe a melatonina. Troque por livro ou meditação.' },
-  { icon: '🌡️', title: 'Quarto frio (18–20°C)', body: 'A queda de temperatura corporal dispara o sono.' },
-  { icon: '☕', title: 'Sem cafeína após 14h', body: 'Cafeína tem meia-vida de 6h.' },
-  { icon: '🍌', title: 'Magnésio no jantar', body: 'Banana, abacate, sementes de abóbora relaxam.' },
-  { icon: '⏰', title: 'Horário fixo', body: 'Acordar sempre no mesmo horário regula o ritmo circadiano.' }
+  { icon: '🌙', title: 'Desligue telas 1h antes', body: 'Troque a tela por um livro ou uma meditação.' },
+  { icon: '🌡️', title: 'Quarto frio (18–20°C)', body: 'Um quarto fresquinho facilita pegar no sono.' },
+  { icon: '☕', title: 'Sem cafeína após 14h', body: 'A cafeína fica horas no corpo.' },
+  { icon: '🍌', title: 'Magnésio no jantar', body: 'Banana, abacate e sementes de abóbora têm magnésio.' },
+  { icon: '⏰', title: 'Horário fixo', body: 'Acordar sempre no mesmo horário ajuda o corpo a criar rotina.' }
 ];
 const SKIN_TIPS = [
-  { icon: '💧', title: '2,5L de água por dia', body: 'Hidratação interna = pele mais firme.' },
-  { icon: '🌿', title: 'Vitamina C diária', body: 'Ativam síntese de colágeno e clareiam manchas.' },
-  { icon: '🐟', title: 'Ômega-3 todo dia', body: 'Reduz inflamação — menos acne, pele mais lisa.' },
-  { icon: '🚫', title: 'Reduza açúcar e lácteos', body: 'Pico de insulina = mais acne.' },
-  { icon: '😴', title: 'Sono = colágeno', body: 'GH repara colágeno durante o sono.' }
+  { icon: '💧', title: '2,5L de água por dia', body: 'Beber água ajuda a manter a pele hidratada.' },
+  { icon: '🌿', title: 'Vitamina C diária', body: 'Frutas como acerola, laranja e kiwi todo dia.' },
+  { icon: '🐟', title: 'Peixe na semana', body: 'Salmão, sardinha e linhaça trazem ômega-3.' },
+  { icon: '🚫', title: 'Reduza açúcar e lácteos', body: 'Muita gente nota a pele melhor com menos açúcar.' },
+  { icon: '😴', title: 'Sono em dia', body: 'Dormir bem aparece no rosto.' }
 ];
 const NUTRIENTS = [
-  { name: 'Vitamina C', goal: 'Colágeno + imunidade', foods: 'Acerola, kiwi, pimentão', color: '#f97316' },
-  { name: 'Ômega-3', goal: 'Anti-inflamação, pele', foods: 'Salmão, linhaça', color: '#818cf8' },
-  { name: 'Magnésio', goal: 'Sono e TPM', foods: 'Castanhas, abacate, banana', color: '#34d399' },
-  { name: 'Zinco', goal: 'Pele e hormônios', foods: 'Carne, abóbora', color: '#c084fc' },
-  { name: 'Vitamina D', goal: 'Humor e imunidade', foods: 'Sol, salmão, ovo', color: '#fbbf24' },
-  { name: 'Ferro', goal: 'Energia e ciclo', foods: 'Feijão, espinafre + vit C', color: '#f87171' }
+  { name: 'Vitamina C', goal: 'Pele', foods: 'Acerola, kiwi, pimentão', color: '#f97316' },
+  { name: 'Ômega-3', goal: 'Pele', foods: 'Salmão, linhaça', color: '#818cf8' },
+  { name: 'Magnésio', goal: 'Sono', foods: 'Castanhas, abacate, banana', color: '#34d399' },
+  { name: 'Zinco', goal: 'Pele', foods: 'Carne, abóbora', color: '#c084fc' },
+  { name: 'Vitamina D', goal: 'Bem-estar', foods: 'Sol, salmão, ovo', color: '#fbbf24' },
+  { name: 'Ferro', goal: 'Menstruação', foods: 'Feijão, espinafre + vit C', color: '#f87171' }
 ];
 const NIGHT_ROUTINE = [
   { time: '21h', action: 'Jantar leve com triptofano', icon: '🍽️' },
