@@ -50,10 +50,11 @@ const TEXTOS = {
     precoTitulo: 'Planos',
     precoSub: 'Comece de graça. Assine quando fizer sentido para você.',
     planos: [
-      { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Itens do plano gratuito a definir'], botao: 'Começar grátis' },
-      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todo mês', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
-      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Sai por 6,67 € por mês', selo: 'Economize 4 €', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
-      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Sai por 6,25 € por mês', selo: 'Economize 21 €', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium', destaque: true },
+      { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Acompanhamento do ciclo e das 4 fases', 'Treino do dia adaptado à fase, à dor e ao humor', 'Registro de dor e humor', 'Dicas de sono e pele', 'Registro do peso', '1 aviso por dia: o lembrete do treino, de manhã'], botao: 'Começar grátis' },
+      { inclui: true, titulo: 'O Premium inclui', itens: ['Tudo do plano gratuito', 'Gerar outros treinos, modo retomada e dias de corda', 'Cardápio do dia com 3 opções, filtrado pelos seus gostos', 'Alimentos-chave e nutrientes de cada fase', 'Progresso completo: medidas, metas, gráfico e histórico de treinos', 'Todos os avisos da Lua: água, comida, treino e hora de dormir'] },
+      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todo mês', itens: ['Tudo do Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
+      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Sai por 6,67 € por mês', selo: 'Economize 4 €', itens: ['Tudo do Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
+      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Sai por 6,25 € por mês', selo: 'Economize 21 €', itens: ['Tudo do Premium', 'Cancele quando quiser'], botao: 'Quero o Premium', destaque: true },
     ],
     precoNota: 'Preços em euros, com IVA incluído. Pagamento seguro e cancelamento a qualquer momento. Assinaturas abrem em breve.',
     faqTitulo: 'Perguntas frequentes',
@@ -112,10 +113,11 @@ const TEXTOS = {
     precoTitulo: 'Planos',
     precoSub: 'Começa gratuitamente. Subscreve quando fizer sentido para ti.',
     planos: [
-      { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Itens do plano gratuito a definir'], botao: 'Começar grátis' },
-      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todos os meses', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
-      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Fica a 6,67 € por mês', selo: 'Poupa 4 €', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
-      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Fica a 6,25 € por mês', selo: 'Poupa 21 €', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium', destaque: true },
+      { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Acompanhamento do ciclo e das 4 fases', 'Treino do dia adaptado à fase, à dor e ao humor', 'Registo de dor e humor', 'Dicas de sono e pele', 'Registo do peso', '1 aviso por dia: o lembrete do treino, de manhã'], botao: 'Começar grátis' },
+      { inclui: true, titulo: 'O Premium inclui', itens: ['Tudo do plano gratuito', 'Gerar outros treinos, modo regresso e dias de corda', 'Refeições do dia com 3 opções, filtradas pelos teus gostos', 'Alimentos-chave e nutrientes de cada fase', 'Progresso completo: medidas, metas, gráfico e histórico de treinos', 'Todos os avisos da Lua: água, comida, treino e hora de dormir'] },
+      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todos os meses', itens: ['Tudo do Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
+      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Fica a 6,67 € por mês', selo: 'Poupa 4 €', itens: ['Tudo do Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
+      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Fica a 6,25 € por mês', selo: 'Poupa 21 €', itens: ['Tudo do Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium', destaque: true },
     ],
     precoNota: 'Preços em euros, com IVA incluído. Pagamento seguro e cancelamento a qualquer momento. As subscrições abrem em breve.',
     faqTitulo: 'Perguntas frequentes',
@@ -220,6 +222,10 @@ section{padding:60px 0}
 .plano ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px;font-size:15px;color:var(--suave)}
 .plano li::before{content:"✓";color:var(--lilas);margin-right:10px}
 .plano .btn{margin-top:auto}
+.inclui{grid-column:1/-1;border:1px dashed rgba(192,132,252,.45);border-radius:24px;padding:22px 24px}
+.inclui h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lilas);margin-bottom:10px}
+.inclui ul{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--suave)}
+.inclui li::before{content:"✦";color:var(--lilas);margin-right:10px}
 details{border-bottom:1px solid var(--borda)}
 summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:600;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -299,7 +305,7 @@ ${MOSTRAR_DEPOIMENTOS ? `<section><div class="c">
 
 <section id="planos-${t.chave}"><div class="c">
   <div class="cab"><h2>${esc(t.precoTitulo)}</h2><p>${esc(t.precoSub)}</p></div>
-  <div class="planos">${t.planos.map((p) => `<div class="plano${p.destaque ? ' destaque' : ''}"><div class="plano-topo"><h3>${esc(p.nome)}</h3>${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ""}</div><div class="preco">${esc(p.preco)}${p.periodo ? `<small>${esc(p.periodo)}</small>` : ""}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="../" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
+  <div class="planos">${t.planos.map((p) => p.inclui ? `<div class="inclui"><h3>${esc(p.titulo)}</h3><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>` : `<div class="plano${p.destaque ? ' destaque' : ''}"><div class="plano-topo"><h3>${esc(p.nome)}</h3>${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ""}</div><div class="preco">${esc(p.preco)}${p.periodo ? `<small>${esc(p.periodo)}</small>` : ""}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="../" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
   <p class="nota">${esc(t.precoNota)}</p>
 </div></section>
 
