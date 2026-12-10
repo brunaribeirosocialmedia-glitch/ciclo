@@ -50,10 +50,12 @@ const TEXTOS = {
     precoTitulo: 'Planos',
     precoSub: 'Comece de graça. Assine quando fizer sentido para você.',
     planos: [
-      { nome: 'Gratuito', preco: 'R$ 0', linha: 'Para conhecer o Ciclo', itens: ['Itens do plano gratuito a definir'], botao: 'Começar grátis' },
-      { nome: 'Premium', preco: 'Em breve', linha: 'O Ciclo completo', itens: ['Itens do plano premium a definir'], botao: 'Criar minha conta', destaque: true },
+      { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Itens do plano gratuito a definir'], botao: 'Começar grátis' },
+      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todo mês', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
+      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Sai por 6,67 € por mês', selo: 'Economize 4 €', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium' },
+      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Sai por 6,25 € por mês', selo: 'Economize 21 €', itens: ['Tudo do Ciclo Premium', 'Cancele quando quiser'], botao: 'Quero o Premium', destaque: true },
     ],
-    precoNota: 'Pagamento seguro e cancelamento a qualquer momento.',
+    precoNota: 'Preços em euros, com IVA incluído. Pagamento seguro e cancelamento a qualquer momento. Assinaturas abrem em breve.',
     faqTitulo: 'Perguntas frequentes',
     faq: [
       ['Preciso de academia ou equipamento?', 'Não. Os treinos são montados pra fazer em casa, com o peso do corpo. Se você tiver equipamento, ótimo, mas não é necessário. Também dá pra incluir corda de pular, se gostar.'],
@@ -111,9 +113,11 @@ const TEXTOS = {
     precoSub: 'Começa gratuitamente. Subscreve quando fizer sentido para ti.',
     planos: [
       { nome: 'Gratuito', preco: '0 €', linha: 'Para conhecer o Ciclo', itens: ['Itens do plano gratuito a definir'], botao: 'Começar grátis' },
-      { nome: 'Premium', preco: 'Em breve', linha: 'O Ciclo completo', itens: ['Itens do plano premium a definir'], botao: 'Criar a minha conta', destaque: true },
+      { nome: 'Mensal', preco: '8 €', periodo: '/mês', linha: 'Premium, renovado todos os meses', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
+      { nome: 'Trimestral', preco: '20 €', periodo: 'a cada 3 meses', linha: 'Fica a 6,67 € por mês', selo: 'Poupa 4 €', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium' },
+      { nome: 'Anual', preco: '75 €', periodo: '/ano', linha: 'Fica a 6,25 € por mês', selo: 'Poupa 21 €', itens: ['Tudo do Ciclo Premium', 'Cancelas quando quiseres'], botao: 'Quero o Premium', destaque: true },
     ],
-    precoNota: 'Pagamento seguro e cancelamento a qualquer momento.',
+    precoNota: 'Preços em euros, com IVA incluído. Pagamento seguro e cancelamento a qualquer momento. As subscrições abrem em breve.',
     faqTitulo: 'Perguntas frequentes',
     faq: [
       ['Preciso de ginásio ou de equipamento?', 'Não. Os treinos são pensados para fazer em casa, com o peso do corpo. Se tiveres equipamento, ótimo, mas não é necessário. Também dá para incluir saltar à corda, se gostares.'],
@@ -209,6 +213,9 @@ section{padding:60px 0}
 .plano.destaque{border-color:rgba(192,132,252,.6);background:linear-gradient(170deg,rgba(192,132,252,.12),var(--sup) 60%)}
 .plano h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lilas)}
 .plano .preco{font-family:var(--serifa);font-size:40px;line-height:1.1}
+.plano .preco small{font-family:inherit;font-size:15px;color:var(--suave);margin-left:6px}
+.plano-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.selo{font-size:12px;font-weight:700;color:#1a1a24;background:var(--lilas);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .plano .linha{color:var(--suave);font-size:14px}
 .plano ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px;font-size:15px;color:var(--suave)}
 .plano li::before{content:"✓";color:var(--lilas);margin-right:10px}
@@ -292,7 +299,7 @@ ${MOSTRAR_DEPOIMENTOS ? `<section><div class="c">
 
 <section id="planos-${t.chave}"><div class="c">
   <div class="cab"><h2>${esc(t.precoTitulo)}</h2><p>${esc(t.precoSub)}</p></div>
-  <div class="planos">${t.planos.map((p) => `<div class="plano${p.destaque ? ' destaque' : ''}"><h3>${esc(p.nome)}</h3><div class="preco">${esc(p.preco)}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="../" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
+  <div class="planos">${t.planos.map((p) => `<div class="plano${p.destaque ? ' destaque' : ''}"><div class="plano-topo"><h3>${esc(p.nome)}</h3>${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ""}</div><div class="preco">${esc(p.preco)}${p.periodo ? `<small>${esc(p.periodo)}</small>` : ""}</div><div class="linha">${esc(p.linha)}</div><ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.destaque ? '' : ' fantasma'}" href="../" data-evento="cta-plano">${esc(p.botao)}</a></div>`).join('')}</div>
   <p class="nota">${esc(t.precoNota)}</p>
 </div></section>
 
