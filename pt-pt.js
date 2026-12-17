@@ -171,6 +171,13 @@
     [', no seu ritmo.', ', ao teu ritmo.'],
     ['✓ Treino de hoje registrado às', '✓ Treino de hoje registado às'],
     ['Desfazer', 'Anular'],
+    // Avisos flutuantes (movimento.js)
+    ['Humor registrado · treino atualizado', 'Humor registado · treino atualizado'],
+    ['Treino ajustado para a dor de hoje', 'Treino ajustado à dor de hoje'],
+    ['Treino marcado como feito', 'Treino marcado como feito'],
+    ['Dor registrada', 'Dor registada'],
+    ['Peso registrado', 'Peso registado'],
+    ['Que abraço gostoso! Também gosto de você.', 'Que abraço tão bom! Também gosto de ti.'],
     ['exercícios na aba Treino', 'exercícios no separador Treino'],
     ['🌱 Há quanto tempo você está sem treinar?', '🌱 Há quanto tempo estás sem treinar?'],
     ['O plano começa leve e aumenta conforme você marca os treinos como feitos. Quanto mais tempo parada, mais longo ele fica.', 'O plano começa leve e aumenta à medida que marcas os treinos como feitos. Quanto mais tempo estiveste parada, mais longo é.'],

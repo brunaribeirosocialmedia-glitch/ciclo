@@ -2560,9 +2560,10 @@ function svgLua(estado) {
     orgulhosa: '<path d="M50 68q10 13 20 0z" fill="#2a1a4e"/>',
     dengosa: '<path d="M54 72q6 4 12 0" stroke="#2a1a4e" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
   }[estado];
-  const bracos = estado === 'orgulhosa'
-    ? '<path d="M24 52q-9-9-7-21M96 52q9-9 7-21" stroke="#cdb6f5" stroke-width="7" fill="none" stroke-linecap="round"/>'
-    : '<path d="M22 72q-7 5-8 12M98 72q7 5 8 12" stroke="#cdb6f5" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  // Braços separados: o direito some quando ela acena (movimento.js troca pelo braço do tchau)
+  const membro = 'stroke="url(#lua-membro)" stroke-width="7" fill="none" stroke-linecap="round"';
+  const bracoEsq = estado === 'orgulhosa' ? `<path d="M24 52q-9-9-7-21" ${membro}/>` : `<path d="M22 72q-7 5-8 12" ${membro}/>`;
+  const bracoDir = estado === 'orgulhosa' ? `<path d="M96 52q9-9 7-21" ${membro}/>` : `<path d="M98 72q7 5 8 12" ${membro}/>`;
   const extra = {
     feliz: '',
     fome: '',
@@ -2571,13 +2572,28 @@ function svgLua(estado) {
     orgulhosa: '<path d="M60 2l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6zM104 14l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8zM16 12l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="#fbbf24"/>',
     dengosa: '<path d="M18 86q42-18 84 0q-4 26-42 26t-42-26z" fill="#c084fc"/><path d="M30 84v24M48 79v32M72 79v32M90 84v24" stroke="#a855f7" stroke-width="3"/>'
   }[estado];
+  // Visual 3D: luz vindo de cima à esquerda, crateras afundadas, brilho e sombra no chão
+  const cratera = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lua-cratera)"/><path d="M${x - r * .7} ${y + r * .7}a${r} ${r} 0 0 0 ${r * 1.4} 0" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/>`;
   return `<svg viewBox="0 0 120 120" width="104" height="104" role="img" aria-label="Mascote Lua">
-    ${bracos}
-    <path d="M42 96v8M78 96v8" stroke="#cdb6f5" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="60" cy="62" r="40" fill="#e9dcff"/>
-    <circle cx="35" cy="42" r="7" fill="#d6c3f7"/><circle cx="84" cy="38" r="4.5" fill="#d6c3f7"/><circle cx="88" cy="80" r="5.5" fill="#d6c3f7"/><circle cx="33" cy="84" r="3.5" fill="#d6c3f7"/>
-    <ellipse cx="37" cy="69" rx="6.5" ry="4" fill="#f9a8d4" opacity=".75"/><ellipse cx="83" cy="69" rx="6.5" ry="4" fill="#f9a8d4" opacity=".75"/>
-    ${olhos}${boca}${extra}
+    <defs>
+      <radialGradient id="lua-pele" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#fdfaff"/><stop offset=".42" stop-color="#e9dcff"/><stop offset=".82" stop-color="#cbb4f4"/><stop offset="1" stop-color="#a98ae6"/></radialGradient>
+      <radialGradient id="lua-cratera" cx="30%" cy="28%" r="85%"><stop offset="0" stop-color="#b99ee9"/><stop offset=".55" stop-color="#d3bff5"/><stop offset="1" stop-color="#e4d6fb"/></radialGradient>
+      <linearGradient id="lua-membro" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="108"><stop offset="0" stop-color="#e2d4fb"/><stop offset="1" stop-color="#b59be9"/></linearGradient>
+      <radialGradient id="lua-chao"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse class="lua-sombra" cx="60" cy="113" rx="28" ry="4.5" fill="url(#lua-chao)"/>
+    <g class="lua-corpo">
+      <g class="lua-braco-esq">${bracoEsq}</g>
+      <g class="lua-braco-dir">${bracoDir}</g>
+      <g class="lua-aceno"><path d="M96 62q12-5 14-19" ${membro}/></g>
+      <path d="M42 96v8M78 96v8" stroke="url(#lua-membro)" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="60" cy="62" r="40" fill="url(#lua-pele)"/>
+      ${cratera(35, 42, 7)}${cratera(84, 38, 4.5)}${cratera(88, 80, 5.5)}${cratera(33, 84, 3.5)}
+      <path d="M26 52a36 36 0 0 1 26-28" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="55" cy="29" rx="7" ry="3.2" fill="#fff" opacity=".7" transform="rotate(-18 55 29)"/>
+      <ellipse cx="37" cy="69" rx="6.5" ry="4" fill="#f9a8d4" opacity=".75"/><ellipse cx="83" cy="69" rx="6.5" ry="4" fill="#f9a8d4" opacity=".75"/>
+      <g class="lua-olhar">${olhos}</g>${boca}${extra}
+    </g>
   </svg>`;
 }
 function renderMascote() {
@@ -3536,5 +3552,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 document.addEventListener('DOMContentLoaded', iniciarApp);
 </script>
+<script src="movimento.js"></script>
 </body>
 </html>
