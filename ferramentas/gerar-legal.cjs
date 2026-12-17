@@ -9,7 +9,7 @@ const path = require('path');
 const SITE = 'https://brunaribeirosocialmedia-glitch.github.io/ciclo/';
 const RESPONSAVEL = 'Bruna Ribeiro';
 const EMAIL = 'luafromciclo@gmail.com';
-const VIGENCIA = { br: '9 de dezembro de 2026', pt: '9 de dezembro de 2026' };
+const VIGENCIA = { br: '17 de dezembro de 2026', pt: '17 de dezembro de 2026' };
 // Representante na União Europeia (RGPD art. 27). Preencher antes de começar a vender.
 const REPRESENTANTE_UE = null;
 
@@ -39,7 +39,7 @@ const PRIVACIDADE = {
       ['Quais dados usamos',
         '- **Conta:** e-mail e senha. A senha é guardada de forma cifrada pelo nosso provedor de login; nós não temos acesso a ela.',
         '- **Perfil:** nome ou apelido, idade, altura, peso, objetivo, medidas, metas e alimentos de que você não gosta.',
-        '- **Dados de saúde:** data de início e duração do ciclo, fase estimada, nível de dor, humor e outros registros diários que você faz.',
+        '- **Dados de saúde:** data de início e duração do ciclo, fase estimada, nível de dor, humor, refeições anotadas (o que comeu, a hora e se foi leve, normal ou pesada) e outros registros diários que você faz.',
         '- **Uso do app:** treinos marcados como feitos, check-lists do dia, copos de água, preferências (por exemplo, pular corda) e o nome que você dá à mascote.',
         '- **Avisos:** se você ligar os avisos da Lua, guardamos o endereço técnico de notificação do seu navegador e quais avisos você quer receber.',
         '- **Autorização:** data e hora em que você autorizou ou retirou a autorização para o uso dos dados de saúde.',
@@ -51,7 +51,7 @@ const PRIVACIDADE = {
         '- **Segurança, prevenção de abuso e registros técnicos:** interesse legítimo em manter o serviço seguro (RGPD art. 6.º, n.º 1, al. f; LGPD art. 7.º, IX).',
         '- **Pagamentos e obrigações fiscais (quando houver plano pago):** execução do contrato e cumprimento de obrigação legal.'],
       ['Recomendações automáticas',
-        'O treino e as refeições do dia são montados por regras automáticas, sem uma pessoa revisando e sem inteligência artificial. As regras consideram a fase estimada do ciclo, seu objetivo, a dor que você registrou e seus treinos recentes. São sugestões de bem-estar, sem efeito jurídico ou semelhante sobre você, e você pode ignorá-las ou mudar o treino a qualquer momento.'],
+        'O treino e as refeições do dia são montados por regras automáticas, sem uma pessoa revisando e sem inteligência artificial. As regras consideram a fase estimada do ciclo, seu objetivo, a dor que você registrou, a hora e o tamanho das refeições que você anotou e seus treinos recentes. São sugestões de bem-estar, sem efeito jurídico ou semelhante sobre você, e você pode ignorá-las ou mudar o treino a qualquer momento.'],
       ['Onde os dados ficam',
         'Os dados da sua conta ficam no Supabase, em servidores na Irlanda (União Europeia). Uma cópia fica guardada no seu próprio aparelho, no armazenamento do navegador, para o app abrir rápido e funcionar com internet instável.',
         'A gestão do serviço é feita a partir do Brasil.'],
@@ -110,7 +110,7 @@ const PRIVACIDADE = {
       ['Que dados usamos',
         '- **Conta:** email e palavra-passe. A palavra-passe é guardada de forma cifrada pelo nosso fornecedor de autenticação; não temos acesso a ela.',
         '- **Perfil:** nome ou alcunha, idade, altura, peso, objetivo, medidas, metas e alimentos de que não gostas.',
-        '- **Dados de saúde:** data de início e duração do ciclo, fase estimada, nível de dor, humor e outros registos diários que fazes.',
+        '- **Dados de saúde:** data de início e duração do ciclo, fase estimada, nível de dor, humor, refeições registadas (o que comeste, a hora e se foi leve, normal ou pesada) e outros registos diários que fazes.',
         '- **Utilização da app:** treinos marcados como feitos, listas do dia, copos de água, preferências (por exemplo, saltar à corda) e o nome que dás à mascote.',
         '- **Avisos:** se ligares os avisos da Lua, guardamos o endereço técnico de notificação do teu navegador e os avisos que queres receber.',
         '- **Autorização:** data e hora em que deste ou retiraste a autorização para o uso dos dados de saúde.',
@@ -122,7 +122,7 @@ const PRIVACIDADE = {
         '- **Segurança, prevenção de abusos e registos técnicos:** interesse legítimo em manter o serviço seguro (RGPD, art. 6.º, n.º 1, al. f).',
         '- **Pagamentos e obrigações fiscais (quando houver plano pago):** execução do contrato e cumprimento de obrigações legais.'],
       ['Recomendações automáticas',
-        'O treino e as refeições do dia são preparados por regras automáticas, sem revisão humana e sem inteligência artificial. As regras têm em conta a fase estimada do ciclo, o teu objetivo, a dor que registaste e os teus treinos recentes. São sugestões de bem-estar, sem efeitos jurídicos ou semelhantes sobre ti, e podes ignorá-las ou mudar o treino a qualquer momento.'],
+        'O treino e as refeições do dia são preparados por regras automáticas, sem revisão humana e sem inteligência artificial. As regras têm em conta a fase estimada do ciclo, o teu objetivo, a dor que registaste, a hora e o tamanho das refeições que registaste e os teus treinos recentes. São sugestões de bem-estar, sem efeitos jurídicos ou semelhantes sobre ti, e podes ignorá-las ou mudar o treino a qualquer momento.'],
       ['Onde ficam os dados',
         'Os dados da tua conta ficam no Supabase, em servidores na Irlanda (União Europeia). Uma cópia fica guardada no teu próprio dispositivo, no armazenamento do navegador, para a app abrir depressa e funcionar com internet instável.',
         'A gestão do serviço é feita a partir do Brasil.'],

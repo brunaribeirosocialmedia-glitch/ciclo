@@ -355,6 +355,28 @@
   .hist-ex { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
   .day .feito-marca { font-size: 10px; color: var(--accent3); margin-top: 2px; }
 
+  /* ── DIÁRIO DE REFEIÇÕES ── */
+  .ref-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ref-form .input-group { margin-bottom: 0; }
+  .ref-form .ref-texto { grid-column: 1 / -1; }
+  .ref-tamanhos { grid-column: 1 / -1; display: flex; gap: 6px; }
+  .ref-tamanhos button { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); border-radius: 99px; padding: 9px 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .ref-tamanhos button.ativo { border-color: var(--accent); color: var(--accent); background: #2a1a4e; }
+  .ref-form .btn { grid-column: 1 / -1; }
+  .ref-lista { list-style: none; margin-top: 14px; }
+  .ref-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .ref-hora { font-size: 13px; font-weight: 800; color: var(--accent); min-width: 44px; font-variant-numeric: tabular-nums; }
+  .ref-info { flex: 1; min-width: 0; }
+  .ref-info strong { display: block; font-size: 13px; }
+  .ref-info span { font-size: 11px; color: var(--muted); }
+  .ref-apagar { background: none; border: 0; color: var(--muted); font-size: 16px; padding: 6px 8px; cursor: pointer; }
+  .ref-vazio { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .ref-nota { background: #1e2150; border: 1px solid var(--accent2); color: var(--accent2); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; margin-bottom: 12px; }
+  .ref-nota.ok { background: #0f3727; border-color: var(--accent3); color: var(--accent3); }
+  .ref-acoes-refeicao { display: flex; gap: 6px; margin-top: 6px; }
+  .ref-mini { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 99px; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .ref-mini.feito { border-color: var(--accent3); color: var(--accent3); }
+
   /* ── AUTH GATE ── */
   .auth-gate { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 3000; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; }
   .auth-gate.open { display: flex; }
@@ -676,12 +698,13 @@
       Gerado especialmente pra você hoje. Considera sua fase do ciclo, objetivo, dor e o que você treinou nos últimos dias.
     </p>
 
-    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou e seus treinos recentes.</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
+    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou, a hora e o tamanho das refeições que você anotou e seus treinos recentes.</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
     <div id="retomada-status"></div>
     <label class="check-row" style="margin-bottom:10px"><input type="checkbox" id="pref-corda" onchange="alternarCorda(this.checked)"><span style="font-size:13px">🪢 Gosto de pular corda: incluir nos treinos</span></label>
     <button class="btn btn-outline" onclick="regenerateWorkout()" style="margin-bottom:14px">↻ Gerar outro treino</button>
   </div>
   <div id="phase-mod-treino"></div>
+  <div id="ref-nota-treino"></div>
   <div id="workout-detail"></div>
   <div id="workout-history"></div>
 </div>
@@ -711,6 +734,23 @@
 
 <!-- NUTRIÇÃO -->
 <div id="tab-nutricao" class="tab">
+  <div class="card" id="diario-refeicoes">
+    <div class="card-title">🍽️ O que eu comi hoje</div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px">Anote o que comeu e a hora. O treino do dia se ajusta: depois de comer muito, troca os exercícios de pulo; se faz tempo que você comeu, fica mais leve.</p>
+    <div class="ref-form">
+      <div class="input-group"><label for="ref-tipo">Refeição</label><select id="ref-tipo"></select></div>
+      <div class="input-group"><label for="ref-hora">Hora</label><input type="time" id="ref-hora"></div>
+      <div class="input-group ref-texto"><label for="ref-texto">O que você comeu</label><input type="text" id="ref-texto" maxlength="120" placeholder="Ex.: arroz, feijão e frango"></div>
+      <div class="ref-tamanhos" id="ref-tamanhos">
+        <button type="button" data-tam="leve" onclick="escolherTamanho('leve')">Leve</button>
+        <button type="button" data-tam="normal" class="ativo" onclick="escolherTamanho('normal')">Normal</button>
+        <button type="button" data-tam="pesada" onclick="escolherTamanho('pesada')">Pesada</button>
+      </div>
+      <button class="btn" onclick="anotarRefeicao()">Anotar</button>
+    </div>
+    <ul class="ref-lista" id="ref-lista"></ul>
+  </div>
+
   <div class="card">
     <div class="card-title">Seu perfil nutricional</div>
     <div class="grid3" id="nutrition-stats"></div>
@@ -723,7 +763,8 @@
       Três opções de cardápio. Escolha a que te apetece mais hoje. Já filtrado pelos seus gostos.
     </p>
 
-    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou e seus treinos recentes. As refeições também respeitam os alimentos que você marcou como "não gosto".</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
+    <details class="aviso-regras"><summary>ℹ️ Como estas sugestões são feitas</summary><p>O treino e as refeições são sugeridos por <strong>regras automáticas</strong>, sem inteligência artificial e sem uma pessoa revisando. As regras usam a fase estimada do seu ciclo (calculada pelas datas que você informou), seu objetivo, a dor e o humor que você marcou, a hora e o tamanho das refeições que você anotou e seus treinos recentes. As refeições também respeitam os alimentos que você marcou como "não gosto".</p><p>São sugestões de bem-estar, não orientação médica. Você pode ignorar, trocar ou gerar outra opção quando quiser. Se tiver alguma condição de saúde, converse com um profissional. <a href="privacidade/?lang=br" target="_blank" rel="noopener">Saiba mais</a></p></details>
+    <label class="check-row" style="margin-bottom:10px"><input type="checkbox" id="fora-de-casa" onchange="alternarForaDeCasa(this.checked)"><span style="font-size:13px">🎒 Estou fora de casa hoje: sugerir coisas fáceis de achar na rua</span></label>
     <div class="menu-options" id="menu-options"></div>
     <button class="btn btn-outline" onclick="regenerateMenus()" style="margin-top:6px">↻ Gerar novas opções</button>
   </div>
@@ -1831,6 +1872,8 @@ function renderPainAdaptNotice() {
   }
   if (mood === 'cansada') msgs.push(`<div class="pain-adapt-notice" style="background:#1e2150;border-color:var(--accent2);color:var(--accent2)">😪 Você está cansada hoje. Reduzi a intensidade do treino pra não te sobrecarregar.</div>`);
   else if (mood === 'triste') msgs.push(`<div class="pain-adapt-notice" style="background:#2a1a4e;border-color:var(--accent);color:var(--accent)">💜 Dia difícil. O treino foi suavizado. Movimento libera endorfina — vai no seu ritmo.</div>`);
+  const notaRef = notaRefeicaoHtml();
+  if (notaRef) msgs.push(notaRef);
   el.innerHTML = msgs.join('');
 }
 
@@ -1859,6 +1902,10 @@ function getEffectiveIntensity() {
     if (plano.fase < 3 && !plano.concluida) intensity = 'leve';
     else if (intensity === 'forte') intensity = 'medio';
   }
+  // Refeição: comeu muito agora há pouco tira o "forte"; muito tempo sem comer deixa um passo mais leve
+  const ref = estadoRefeicao();
+  if (ref.situacao === 'digerindo' && intensity === 'forte') intensity = 'medio';
+  if (ref.situacao === 'jejum') intensity = intensity === 'forte' ? 'medio' : intensity === 'medio' ? 'leve' : intensity;
   return intensity;
 }
 function getDailySeed() {
@@ -2131,6 +2178,7 @@ function generateTodayWorkout() {
 
   if (plano && !plano.concluida) exercises = abdominaisDoDia(exercises.filter(Boolean), focus, rand);
   exercises = exerciciosDeTodoDia(exercises, rand);
+  exercises = semPuloDepoisDeComer(exercises.filter(Boolean));
 
   return {
     title, desc,
@@ -2141,6 +2189,7 @@ function generateTodayWorkout() {
 function rebuildWorkout() {
   const workout = generateTodayWorkout();
   treinoAtual = workout;
+  renderNotaTreino();
   const temCardio = workout.exercises.some(e => EX_LIBRARY.cardio.some(c => c.name === e.name));
   const extra = CARDIO_EXTRA[getCurrentProfile().goal_type] || CARDIO_EXTRA.recomposicao;
   const cardioExtraHtml = (!temCardio && workout.intensity !== 'descanso' && workout.intensity !== 'mobilidade')
@@ -2214,24 +2263,27 @@ function meetsDietPrefs(meal, dislikes) {
   return !meal.ingredients.some(i => dislikes.includes(i));
 }
 function buildSingleMenu(rand, dislikes) {
+  const lib = estaForaDeCasa() ? MEAL_FORA : MEAL_LIBRARY;
   const pick = (arr) => {
     const filtered = arr.filter(m => meetsDietPrefs(m, dislikes));
-    if (!filtered.length) return arr[Math.floor(rand() * arr.length)]; // fallback
-    return filtered[Math.floor(rand() * filtered.length)];
+    // O sorteio pode vir negativo (semente com hash negativo): o índice fica sempre dentro da lista
+    const idx = n => Math.abs(Math.floor(rand() * n)) % n;
+    if (!filtered.length) return arr[idx(arr.length)]; // fallback
+    return filtered[idx(filtered.length)];
   };
   return {
-    cafe: pick(MEAL_LIBRARY.cafe),
-    lancheManha: pick(MEAL_LIBRARY.lancheManha),
-    almoco: pick(MEAL_LIBRARY.almoco),
-    preTreino: pick(MEAL_LIBRARY.preTreino),
-    jantar: pick(MEAL_LIBRARY.jantar),
-    ceia: pick(MEAL_LIBRARY.ceia)
+    cafe: pick(lib.cafe),
+    lancheManha: pick(lib.lancheManha),
+    almoco: pick(lib.almoco),
+    preTreino: pick(lib.preTreino),
+    jantar: pick(lib.jantar),
+    ceia: pick(lib.ceia)
   };
 }
 function getMenuSeed(idx) {
   const p = getCurrentProfile();
   const r = p.menu_selections?.[todayKey()]?.regen || 0;
-  return p.id + '_menu_' + todayKey() + '_' + idx + '_' + r;
+  return p.id + '_menu_' + todayKey() + '_' + idx + '_' + r + (estaForaDeCasa() ? '_fora' : '');
 }
 function buildMenuOptions() {
   const p = getCurrentProfile();
@@ -2240,8 +2292,11 @@ function buildMenuOptions() {
   const options = [];
   for (let i = 0; i < 3; i++) {
     const rand = seededRandom(getMenuSeed(i));
-    options.push(buildSingleMenu(rand, dislikes));
+    const opt = buildSingleMenu(rand, dislikes);
+    aplicarTrocas(opt, i, dislikes);
+    options.push(opt);
   }
+  const comidas = refeicoesDeHoje().map(r => r.texto);
   const selectedIdx = p.menu_selections?.[todayKey()]?.idx;
   const labels = ['Opção A — Tradicional', 'Opção B — Variada', 'Opção C — Diferente'];
   const mealLabels = [
@@ -2263,6 +2318,12 @@ function buildMenuOptions() {
               <div style="font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.04em">${m.label}</div>
               <div class="ex-name" style="font-size:12px">${opt[m.key].name}</div>
               <div style="font-size:10px;color:var(--accent3);margin-top:2px">💡 ${opt[m.key].tip}</div>
+              ${selectedIdx === i ? `<div class="ref-acoes-refeicao">
+                ${comidas.includes(opt[m.key].name) ? '<span class="ref-mini feito">✓ Anotado</span>'
+                  : `<button class="ref-mini" onclick="event.stopPropagation();comiSugestao(${i},'${m.key}')">✓ Comi</button>`}
+                <button class="ref-mini" onclick="event.stopPropagation();trocarRefeicao(${i},'${m.key}')">↻ Trocar</button>
+                <button class="ref-mini" onclick="event.stopPropagation();comiOutraCoisa('${m.key}')">Comi outra coisa</button>
+              </div>` : ''}
             </div>
           </div>
         </li>`).join('')}
@@ -2270,6 +2331,8 @@ function buildMenuOptions() {
     </div>
   `).join('');
   window._todayMenuOptions = options;
+  const fora = document.getElementById('fora-de-casa');
+  if (fora) fora.checked = estaForaDeCasa();
   renderSelectedMenuDetail();
 }
 function selectMenu(idx) {
@@ -2294,6 +2357,219 @@ function renderSelectedMenuDetail() {
 }
 
 // ══════════════════════════════════════════════
+// DIÁRIO DE REFEIÇÕES
+// O que comeu, a hora e o tamanho (leve, normal, pesada). Fica em profile.refeicoes[data] e
+// ajusta o treino: estadoRefeicao() → getEffectiveIntensity() e semPuloDepoisDeComer().
+// Regras de bem-estar, sem calorias: tempo de espera depois de comer e tempo sem comer.
+// ══════════════════════════════════════════════
+const TIPOS_REFEICAO = [
+  { id: 'cafe', rotulo: 'Café da manhã', ate: 10 },
+  { id: 'lancheManha', rotulo: 'Lanche da manhã', ate: 11.5 },
+  { id: 'almoco', rotulo: 'Almoço', ate: 14.5 },
+  { id: 'preTreino', rotulo: 'Lanche da tarde / pré-treino', ate: 18.5 },
+  { id: 'jantar', rotulo: 'Jantar', ate: 21.5 },
+  { id: 'ceia', rotulo: 'Ceia', ate: 24 }
+];
+const ESPERA_DEPOIS_DE_COMER = { leve: 30, normal: 60, pesada: 120 }; // minutos antes de pular ou treinar forte
+const HORAS_SEM_COMER = 4; // a partir daqui o treino fica um passo mais leve
+const EX_COM_PULO = ['Polichinelo', 'Burpee', 'Agachamento com salto', 'Mountain climbers', 'High knees', 'Pular corda (real ou simulada)'];
+let tamanhoEscolhido = 'normal';
+
+const MEAL_FORA = {
+  cafe: [
+    { name: 'Pão na chapa ou misto quente + café com leite + 1 fruta', ingredients: ['Leite desnatado'], tip: 'Fácil de achar em qualquer padaria' },
+    { name: 'Pão de queijo + iogurte + 1 fruta', ingredients: ['Iogurte grego'], tip: 'Rápido e dá pra comer andando' },
+    { name: 'Tapioca de queijo + suco de laranja', ingredients: ['Tapioca', 'Laranja'], tip: 'Toda lanchonete tem' },
+    { name: 'Sanduíche natural + café com leite', ingredients: ['Frango', 'Leite desnatado'], tip: 'Proteína logo cedo' }
+  ],
+  lancheManha: [
+    { name: '1 fruta + castanhas de pacotinho', ingredients: ['Castanha de caju'], tip: 'Cabe na bolsa' },
+    { name: 'Iogurte de copinho ou garrafinha', ingredients: ['Iogurte grego'], tip: 'Tem em qualquer mercado' },
+    { name: 'Barrinha de cereal + 1 fruta', ingredients: [], tip: 'Prática pra levar' },
+    { name: 'Pão de queijo + suco', ingredients: [], tip: 'Lanche de padaria' }
+  ],
+  almoco: [
+    { name: 'Prato feito: arroz, feijão, carne ou frango grelhado e salada', ingredients: ['Arroz branco', 'Feijão'], tip: 'O clássico que tem em todo lugar' },
+    { name: 'Self-service: metade do prato com salada e legumes, 1 proteína, arroz e feijão', ingredients: [], tip: 'Monte o prato pela metade verde' },
+    { name: 'Sanduíche natural de frango + suco + 1 fruta', ingredients: ['Frango'], tip: 'Quando não dá pra sentar' },
+    { name: 'Marmita: arroz, feijão, frango e legumes', ingredients: ['Arroz branco', 'Feijão', 'Frango'], tip: 'Se der pra levar de casa' }
+  ],
+  preTreino: [
+    { name: '1 banana', ingredients: ['Banana'], tip: 'Energia rápida, fácil de achar' },
+    { name: 'Iogurte + 1 fruta', ingredients: ['Iogurte grego'], tip: 'Leve antes de treinar' },
+    { name: 'Barrinha de cereal ou de proteína', ingredients: [], tip: 'Prática na bolsa' },
+    { name: 'Pão de queijo pequeno', ingredients: [], tip: 'Lanche leve de padaria' }
+  ],
+  jantar: [
+    { name: 'Prato feito leve: arroz, frango grelhado e salada', ingredients: ['Arroz branco', 'Frango'], tip: 'Sem fritura à noite' },
+    { name: 'Omelete com salada', ingredients: ['Ovos'], tip: 'Lanchonete faz rapidinho' },
+    { name: 'Sopa ou caldo com frango ou carne', ingredients: [], tip: 'Leve e quentinho' },
+    { name: 'Wrap ou sanduíche de frango com salada', ingredients: ['Frango'], tip: 'Fácil de achar' }
+  ],
+  ceia: [
+    { name: 'Iogurte', ingredients: ['Iogurte grego'], tip: 'Leve antes de dormir' },
+    { name: 'Chá + 1 fruta', ingredients: [], tip: 'Pra fechar o dia' },
+    { name: '1 fruta', ingredients: [], tip: 'Simples' },
+    { name: 'Leite morno', ingredients: ['Leite desnatado'], tip: 'Ajuda a desacelerar' }
+  ]
+};
+
+function minutosDe(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+function horaAgora() { return new Date().toTimeString().slice(0, 5); }
+function refeicoesDeHoje() {
+  const p = getCurrentProfile();
+  return ((p && p.refeicoes && p.refeicoes[dataLocal()]) || []).slice().sort((a, b) => a.hora.localeCompare(b.hora));
+}
+function salvarRefeicoesDeHoje(lista) {
+  const p = getCurrentProfile();
+  updateCurrentProfile({ refeicoes: { ...(p.refeicoes || {}), [dataLocal()]: lista } });
+}
+function tipoPelaHora(hhmm) {
+  const h = minutosDe(hhmm) / 60;
+  return (TIPOS_REFEICAO.find(t => h < t.ate) || TIPOS_REFEICAO[TIPOS_REFEICAO.length - 1]).id;
+}
+function rotuloTipo(id) { return (TIPOS_REFEICAO.find(t => t.id === id) || {}).rotulo || 'Refeição'; }
+
+// Situação de agora: 'digerindo' (comeu há pouco), 'jejum' (faz tempo), 'boa' ou null (nada anotado)
+function estadoRefeicao() {
+  const agora = minutosDe(horaAgora());
+  const ultima = refeicoesDeHoje().filter(r => minutosDe(r.hora) <= agora).pop();
+  if (!ultima) return { situacao: null };
+  const passou = agora - minutosDe(ultima.hora);
+  const espera = ESPERA_DEPOIS_DE_COMER[ultima.tamanho] || 60;
+  if (passou < espera) return { situacao: 'digerindo', ultima, liberaAs: minutosParaHora(minutosDe(ultima.hora) + espera) };
+  if (passou >= HORAS_SEM_COMER * 60) return { situacao: 'jejum', ultima, horas: Math.floor(passou / 60) };
+  return { situacao: 'boa', ultima };
+}
+function minutosParaHora(min) { min = Math.min(min, 23 * 60 + 59); return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+
+// Logo depois de comer: tira os exercícios de pulo (troca por versões sem impacto)
+function semPuloDepoisDeComer(exercises) {
+  if (estadoRefeicao().situacao !== 'digerindo') return exercises;
+  const marcha = EX_LIBRARY.cardio.find(e => e.name === 'Marcha no lugar');
+  const passo = EX_LIBRARY.cardio.find(e => e.name === 'Passo lateral (step touch)');
+  let alterna = 0;
+  const saida = [];
+  exercises.forEach(e => {
+    if (!EX_COM_PULO.includes(e.name)) return saida.push(e);
+    let novo = (alterna++ % 2 ? passo : marcha) || marcha;
+    if (saida.some(x => x.name === novo.name)) novo = novo === marcha ? passo : marcha;
+    if (novo && !saida.some(x => x.name === novo.name)) saida.push({ ...novo, tip: 'Sem pulo: você comeu há pouco' });
+  });
+  return saida;
+}
+function notaRefeicaoTexto() {
+  const ref = estadoRefeicao();
+  if (ref.situacao === 'digerindo') {
+    const tam = ref.ultima.tamanho === 'pesada' ? 'uma refeição pesada' : ref.ultima.tamanho === 'leve' ? 'algo leve' : 'uma refeição';
+    return { cls: '', txt: `🍽️ Você comeu ${tam} às ${ref.ultima.hora}. Troquei os exercícios de pulo por versões sem impacto. A partir das ${ref.liberaAs} dá pra fazer o treino completo.` };
+  }
+  if (ref.situacao === 'jejum') return { cls: '', txt: `🍌 Sua última refeição anotada foi às ${ref.ultima.hora}. Deixei o treino mais leve. Um lanchinho antes ajuda: uma fruta ou um iogurte.` };
+  if (ref.situacao === 'boa') return { cls: 'ok', txt: `✓ Você comeu às ${ref.ultima.hora}. Boa hora pra treinar.` };
+  return null;
+}
+function notaRefeicaoHtml() {
+  const n = notaRefeicaoTexto();
+  return n && n.cls !== 'ok' ? `<div class="ref-nota">${n.txt}</div>` : '';
+}
+
+function escolherTamanho(t) {
+  tamanhoEscolhido = t;
+  document.querySelectorAll('#ref-tamanhos button').forEach(b => b.classList.toggle('ativo', b.dataset.tam === t));
+}
+function renderDiario() {
+  const sel = document.getElementById('ref-tipo');
+  if (!sel || !getCurrentProfile()) return;
+  const agora = horaAgora();
+  if (!sel.options.length) sel.innerHTML = TIPOS_REFEICAO.map(t => `<option value="${t.id}">${t.rotulo}</option>`).join('');
+  const horaEl = document.getElementById('ref-hora');
+  if (!horaEl.value) { horaEl.value = agora; sel.value = tipoPelaHora(agora); }
+  const lista = refeicoesDeHoje();
+  const nomes = { leve: 'leve', normal: 'normal', pesada: 'pesada' };
+  document.getElementById('ref-lista').innerHTML = lista.length
+    ? lista.map(r => `<li class="ref-item"><span class="ref-hora">${r.hora}</span>
+        <div class="ref-info"><strong>${escHtml(r.texto)}</strong><span>${rotuloTipo(r.tipo)} · ${nomes[r.tamanho] || 'normal'}</span></div>
+        <button class="ref-apagar" onclick="apagarRefeicao('${r.id}')" aria-label="Apagar">✕</button></li>`).join('')
+    : '<li class="ref-vazio">Nada anotado hoje ainda.</li>';
+  renderNotaTreino();
+}
+function renderNotaTreino() {
+  const nota = notaRefeicaoTexto();
+  const alvo = document.getElementById('ref-nota-treino');
+  if (alvo) alvo.innerHTML = nota ? `<div class="ref-nota ${nota.cls}">${nota.txt}</div>` : '';
+}
+function registrarRefeicao(r) {
+  const lista = refeicoesDeHoje();
+  lista.push({ id: 'r' + Date.now().toString(36), ...r });
+  salvarRefeicoesDeHoje(lista);
+  depoisDeMudarRefeicao();
+}
+function anotarRefeicao() {
+  const texto = document.getElementById('ref-texto').value.trim();
+  if (!texto) { document.getElementById('ref-texto').focus(); return; }
+  const hora = document.getElementById('ref-hora').value || horaAgora();
+  registrarRefeicao({ hora, tipo: document.getElementById('ref-tipo').value, texto: texto.slice(0, 120), tamanho: tamanhoEscolhido });
+  document.getElementById('ref-texto').value = '';
+  document.getElementById('ref-hora').value = '';
+  escolherTamanho('normal');
+  if (window.cicloAvisar) cicloAvisar('Refeição anotada às ' + hora);
+}
+function apagarRefeicao(id) {
+  salvarRefeicoesDeHoje(refeicoesDeHoje().filter(r => r.id !== id));
+  depoisDeMudarRefeicao();
+}
+function depoisDeMudarRefeicao() {
+  renderDiario();
+  buildMenuOptions();
+  renderPainAdaptNotice();
+  rebuildWorkout();
+}
+// A sugestão do cardápio que ela comeu de fato
+function comiSugestao(idx, chave) {
+  const opt = (window._todayMenuOptions || [])[idx];
+  if (!opt) return;
+  const hora = horaAgora();
+  registrarRefeicao({ hora, tipo: chave, texto: opt[chave].name, tamanho: chave === 'almoco' || chave === 'jantar' ? 'normal' : 'leve' });
+  if (window.cicloAvisar) cicloAvisar('Refeição anotada às ' + hora);
+}
+// Comeu outra coisa: leva para o diário com a refeição certa já escolhida
+function comiOutraCoisa(chave) {
+  document.getElementById('ref-tipo').value = chave;
+  document.getElementById('ref-hora').value = horaAgora();
+  const card = document.getElementById('diario-refeicoes');
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => document.getElementById('ref-texto').focus({ preventScroll: true }), 450);
+}
+
+// Trocar só uma refeição da opção (sem gerar o cardápio todo de novo)
+function trocasDeHoje() { const p = getCurrentProfile(); return (p.menu_trocas && p.menu_trocas[dataLocal()]) || {}; }
+function trocarRefeicao(idx, chave) {
+  const p = getCurrentProfile();
+  const hoje = { ...trocasDeHoje() };
+  hoje[idx + '_' + chave] = (hoje[idx + '_' + chave] || 0) + 1;
+  updateCurrentProfile({ menu_trocas: { [dataLocal()]: hoje } }); // guarda só o dia de hoje
+  buildMenuOptions();
+}
+function aplicarTrocas(opt, idx, dislikes) {
+  const lib = estaForaDeCasa() ? MEAL_FORA : MEAL_LIBRARY;
+  const trocas = trocasDeHoje();
+  Object.keys(opt).forEach(chave => {
+    const n = trocas[idx + '_' + chave];
+    if (!n) return;
+    const boas = lib[chave].filter(m => meetsDietPrefs(m, dislikes) && m.name !== opt[chave].name);
+    if (!boas.length) return;
+    const rand = seededRandom(getMenuSeed(idx) + '_troca_' + chave + '_' + n);
+    opt[chave] = boas[Math.abs(Math.floor(rand() * boas.length)) % boas.length]; // o sorteio pode vir negativo
+  });
+}
+// Fora de casa: vale só para o dia de hoje
+function estaForaDeCasa() { const p = getCurrentProfile(); return !!(p && p.fora_de_casa === dataLocal()); }
+function alternarForaDeCasa(sim) {
+  updateCurrentProfile({ fora_de_casa: sim ? dataLocal() : null, menu_trocas: {} });
+  buildMenuOptions();
+}
+
+// ══════════════════════════════════════════════
 // UI BUILDERS
 // ══════════════════════════════════════════════
 function openTab(name, btn) {
@@ -2303,7 +2579,7 @@ function openTab(name, btn) {
   const navBtn = btn || Array.from(document.querySelectorAll('nav button')).find(b => b.textContent.toLowerCase().includes(name.toLowerCase().split('-')[0]));
   if (navBtn) navBtn.classList.add('active');
   if (name === 'treino') rebuildWorkout();
-  if (name === 'nutricao') { buildMenuOptions(); buildSuperfoods(); }
+  if (name === 'nutricao') { buildMenuOptions(); buildSuperfoods(); renderDiario(); }
   if (name === 'progresso') { renderProgressCompare(); renderLogs(); renderChart(); }
   if (name === 'perfil') renderProfileTab();
   if (name === 'ciclo') refreshCycleUI();
@@ -3106,6 +3382,7 @@ function buildEverything() {
   buildDailyChecks();
   renderMascote();
   buildNutritionStats();
+  renderDiario();
   buildMenuOptions();
   buildSuperfoods();
   buildSleepSkin();
